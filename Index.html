@@ -139,7 +139,7 @@
   <div id="list" hidden></div>
 
   <div style="margin-top:1.5rem">
-    <button type="button" class="btn wa" id="btn-wa" style="margin-bottom:.6rem">📲 Kirim Laporan WA</button>
+    <div class="btns"><button type="button" class="btn wa" id="btn-wa">📲 Kirim WA</button><button type="button" class="btn ghost" id="btn-salin">📋 Salin Laporan</button></div>
     <div class="btns">
       <button type="button" class="btn ghost" id="btn-csv">⬇ Unduh CSV</button>
       <button type="button" class="btn ghost" id="btn-clear" style="color:#fda4af;border-color:#9f1239">🗑 Clear Riwayat</button>
@@ -279,22 +279,50 @@
     $('form-card').scrollIntoView({behavior:'smooth'});
   }
 
-  function laporan(){
-    var deb=data.filter(function(i){return i.tipe==='DEBIT';}).reverse();
-    var kre=data.filter(function(i){return i.tipe==='KREDIT';}).reverse();
-    var p="*TRANSAKSI MERLIN PAYLATER'S:*\n\n";
-    if(deb.length){ p+="*🔴 DATA DEBIT:*\n"; deb.forEach(function(i,n){ p+=(n+1)+'. '+i.tanggal+' | '+i.keterangan+'\n   DEBIT : Rp '+rp(i.nominal)+'\n'; }); p+='\n'; }
-    if(kre.length){ p+="*🟢 DATA KREDIT:*\n"; kre.forEach(function(i,n){ p+=(n+1)+'. '+i.tanggal+' | '+i.keterangan+'\n   KREDIT : Rp '+rp(i.nominal)+'\n'; }); p+='\n'; }
+  var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function tglPanjang(s){ var p=String(s).split('-'); return p.length===3 ? p[2]+' '+BLN[+p[1]-1]+' '+p[0] : s; }
+  function tglPendek(s){ var p=String(s).split('-'); return p.length===3 ? p[2]+'/'+p[1] : s; }
+
+  function laporan(ringkas){
+    var asc=data.slice().reverse();
+    var deb=asc.filter(function(i){return i.tipe==='DEBIT';});
+    var kre=asc.filter(function(i){return i.tipe==='KREDIT';});
     var td=deb.reduce(function(a,c){return a+c.nominal;},0), tk=kre.reduce(function(a,c){return a+c.nominal;},0);
-    p+='*Total Debit:* Rp '+rp(td)+'\n*Total Kredit:* Rp '+rp(tk)+'\n*Sisa Saldo:* Rp '+rp(tk-td)+"\n======================\n_Merlin Paylater's For the next future, be better._";
-    return p;
+    var tgl=asc.map(function(i){return i.tanggal;}).filter(Boolean).sort();
+    var p="💳 *MERLIN PAYLATER*\n📅 Laporan: "+tglPanjang(todayStr())+"\n";
+    if(tgl.length) p+="Periode: "+tglPanjang(tgl[0])+" – "+tglPanjang(tgl[tgl.length-1])+"\n";
+    p+="\n*RINGKASAN*\n🟢 Kredit : Rp "+rp(tk)+"\n🔴 Debit  : Rp "+rp(td)+"\n💰 *Sisa   : "+(tk-td<0?'- ':'')+"Rp "+rp(Math.abs(tk-td))+"*\n";
+    if(ringkas){
+      p+="\n_("+deb.length+" debit, "+kre.length+" kredit — rincian tidak disertakan)_\n";
+    } else {
+      [['🔴 DEBIT',deb,td],['🟢 KREDIT',kre,tk]].forEach(function(g){
+        if(!g[1].length) return;
+        p+="\n*"+g[0]+" ("+g[1].length+")*\n";
+        g[1].forEach(function(i,n){ p+=(n+1)+'. '+tglPendek(i.tanggal)+' • '+i.keterangan+' — '+rp(i.nominal)+'\n'; });
+        p+='   _Subtotal: Rp '+rp(g[2])+'_\n';
+      });
+    }
+    return p+"\n_Merlin Paylater's — For the next future, be better._";
   }
 
   function kirimWA(){
     if(!data.length) return toast('Riwayat kosong.',true);
-    window.open('https://wa.me/'+NOMOR_WA+'?text='+encodeURIComponent(laporan()),'_blank');
+    var teks=laporan(false), otomatis=false;
+    if(encodeURIComponent(teks).length>1900){ teks=laporan(true); otomatis=true; }
+    window.open('https://wa.me/'+NOMOR_WA+'?text='+encodeURIComponent(teks),'_blank');
+    if(otomatis) toast('Riwayat panjang: dikirim versi ringkas. Gunakan "Salin Laporan" untuk versi lengkap.',false);
   }
 
+  function salinLaporan(){
+    if(!data.length) return toast('Riwayat kosong.',true);
+    var t=laporan(false);
+    var ok=function(){ toast('Laporan disalin ✓'); };
+    var fallback=function(){
+      var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); ok(); }catch(e){ toast('Gagal menyalin.',true); } ta.remove();
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,fallback); else fallback();
+  }
   function unduhCSV(){
     if(!data.length) return toast('Riwayat kosong.',true);
     var rows=[['Tanggal','Keterangan','Tipe','Nominal']].concat(data.slice().reverse().map(function(i){ return [i.tanggal,i.keterangan,i.tipe,i.nominal]; }));
@@ -336,7 +364,7 @@
       var id=b.closest('.item').getAttribute('data-id');
       if(b.getAttribute('data-a')==='del') hapus(id); else mulaiEdit(id);
     };
-    $('btn-wa').onclick=kirimWA; $('btn-csv').onclick=unduhCSV; $('btn-clear').onclick=clearAll;
+    $('btn-wa').onclick=kirimWA; $('btn-salin').onclick=salinLaporan; $('btn-csv').onclick=unduhCSV; $('btn-clear').onclick=clearAll;
 
     // Tampilkan cache dulu (cepat), lalu segarkan dari server di latar belakang
     var cached=null;
