@@ -251,21 +251,6 @@
   .leg-dot.k{background:var(--kredit)}
   .leg-dot.d{background:repeating-linear-gradient(45deg,var(--debit) 0 3px,transparent 3px 5px);border:1.5px solid var(--debit)}
 
-  .chart-tip{
-    padding:.6rem .8rem;border-radius:var(--r-sm);background:var(--inp-bg);border:1px solid var(--border);
-    font-size:.82rem;margin-bottom:var(--s3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;
-  }
-  .bar-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;align-items:end;height:10.5rem;padding-top:1.2rem}
-  .bar-col{
-    display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;
-    padding:.25rem .15rem;border-radius:var(--r-sm);cursor:pointer;border:1px solid transparent;transition:background var(--t-fast),border-color var(--t-fast);
-  }
-  .bar-col:hover,.bar-col[aria-pressed="true"]{background:var(--glass-hi);border-color:var(--primary)}
-  .bar-pair{display:flex;align-items:flex-end;gap:4px;height:7.4rem;width:100%;justify-content:center}
-  .bar-svg{width:100%;height:100%;overflow:visible}
-  .bar-lbl{font-size:.74rem;font-weight:700;color:var(--muted);margin-top:.35rem}
-  .bar-val{font-size:.68rem;color:var(--muted);white-space:nowrap}
-
   .cat-list{display:flex;flex-direction:column;gap:var(--s3)}
   .cat-row{display:flex;align-items:center;gap:var(--s3)}
   .cat-row-body{flex:1;min-width:0}
@@ -372,13 +357,14 @@
   @keyframes popCheck{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
 
   #toast{
-    position:fixed;left:50%;bottom:calc(4.9rem + env(safe-area-inset-bottom));transform:translate(-50%,220%);
+    position:fixed;left:50%;bottom:calc(5.25rem + env(safe-area-inset-bottom));transform:translate(-50%,1rem);
+    opacity:0;visibility:hidden;pointer-events:none;
     background:var(--toast-bg);color:var(--toast-fg);backdrop-filter:blur(16px);border:1px solid var(--border);
     padding:.55rem var(--s4);border-radius:var(--r-pill);font-size:.88rem;
-    transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:70;display:flex;gap:var(--s3);align-items:center;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .25s;z-index:70;display:flex;gap:var(--s3);align-items:center;
     max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.4);
   }
-  #toast.show{transform:translate(-50%,0)}
+  #toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
   #toast.err{border-color:#fb7185}
   #toast .i{color:#34d399} #toast.err .i{color:#fb7185}
   #toast button{color:#93c5fd;font-weight:800;min-height:var(--tap);padding:0 var(--s2);text-decoration:underline}
@@ -396,12 +382,6 @@
 <body>
 <!-- SVG Icons & Accessible Chart Patterns -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <pattern id="pat-debit" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="6" height="6" fill="rgba(244,63,94,.24)"/>
-      <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="2.4"/>
-    </pattern>
-  </defs>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></symbol>
@@ -576,18 +556,6 @@
       </div>
     </section>
 
-    <section class="card glass" aria-labelledby="bar-title">
-      <h2 id="bar-title" class="sec-title">
-        <span><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg> Tren 6 Bulan Terakhir</span>
-      </h2>
-      <div class="chart-tip num" id="bar-tip" role="status" aria-live="polite">Ketuk batang bulan untuk melihat rincian angka.</div>
-      <div class="bar-grid" id="bar-grid" role="group" aria-label="Grafik batang 6 bulan terakhir"></div>
-      <div style="display:flex;justify-content:center;gap:1.2rem;margin-top:.75rem;font-size:.76rem;color:var(--muted)">
-        <span><i class="leg-dot k" aria-hidden="true"></i>+ Kredit (Solid)</span>
-        <span><i class="leg-dot d" aria-hidden="true"></i>− Debit (Arsir)</span>
-      </div>
-    </section>
-
     <section class="card glass" aria-labelledby="cat-title">
       <h2 id="cat-title" class="sec-title"><span><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg> Pengeluaran per Kategori</span></h2>
       <div id="cat-breakdown" class="cat-list"></div>
@@ -723,7 +691,7 @@
   ];
 
   var tipe = 'DEBIT', filter = 'ALL', catFilter = 'ALL', activeTab = 'home';
-  var data = [], editId = null, busy = false, selectedBarIdx = -1;
+  var data = [], editId = null, busy = false;
   var cfg = { limit: 0, dueDay: 0 };
   var theme = { mode: 'aurora', accent: 'blue' };
   var $ = function(id){ return document.getElementById(id); };
@@ -966,44 +934,6 @@
     $('leg-k').textContent = rpSingkat(tk); $('leg-k').title = 'Rp ' + rp(tk);
     $('leg-d').textContent = rpSingkat(td); $('leg-d').title = 'Rp ' + rp(td);
 
-    // 2. 6-Month Bar Chart (accessible hatch pattern + tooltip)
-    var now = new Date(), months = [], mMap = {};
-    for(var m=5; m>=0; m--){
-      var dt = new Date(now.getFullYear(), now.getMonth() - m, 1);
-      var key = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0');
-      var obj = { key:key, lbl:BLN[dt.getMonth()], full:BLN_FULL[dt.getMonth()]+' '+dt.getFullYear(), k:0, d:0 };
-      months.push(obj); mMap[key] = obj;
-    }
-    data.forEach(function(i){
-      var k = (i.tanggal || '').slice(0,7);
-      if(mMap[k]){ if(i.tipe==='KREDIT') mMap[k].k += i.nominal; else mMap[k].d += i.nominal; }
-    });
-    var maxBar = 1;
-    months.forEach(function(o){ maxBar = Math.max(maxBar, o.k, o.d); });
-    var bHtml = [];
-    months.forEach(function(o, idx){
-      var hk = Math.max(o.k ? 6 : 2, Math.round((o.k / maxBar) * 100));
-      var hd = Math.max(o.d ? 6 : 2, Math.round((o.d / maxBar) * 100));
-      var topVal = Math.max(o.k, o.d);
-      bHtml.push(
-        '<button type="button" class="bar-col" data-bidx="'+idx+'" aria-pressed="'+(selectedBarIdx===idx)+'" aria-label="'+o.full+': Kredit Rp '+rp(o.k)+', Debit Rp '+rp(o.d)+'">'
-        + '<span class="bar-val num">'+(topVal ? rpSingkat(topVal).replace('Rp ','') : '0')+'</span>'
-        + '<div class="bar-pair"><svg class="bar-svg" viewBox="0 0 36 100" preserveAspectRatio="none">'
-        + '<rect x="3" y="'+(100-hk)+'" width="13" height="'+hk+'" rx="3" fill="var(--kredit)"/>'
-        + '<rect x="20" y="'+(100-hd)+'" width="13" height="'+hd+'" rx="3" fill="url(#pat-debit)" style="color:var(--debit)" stroke="var(--debit)" stroke-width="1.2"/>'
-        + '</svg></div>'
-        + '<span class="bar-lbl">'+o.lbl+'</span></button>'
-      );
-    });
-    $('bar-grid').innerHTML = bHtml.join('');
-    $('bar-grid').onclick = function(e){
-      var col = e.target.closest('.bar-col'); if(!col) return;
-      var idx = +col.getAttribute('data-bidx'), o = months[idx];
-      selectedBarIdx = idx;
-      Array.prototype.forEach.call($('bar-grid').children, function(c, i){ c.setAttribute('aria-pressed', i===idx); });
-      var net = o.k - o.d;
-      $('bar-tip').innerHTML = '<strong>'+esc(o.full)+'</strong><span>+Rp '+rp(o.k)+' / −Rp '+rp(o.d)+' (<b class="'+(net<0?'debit':'kredit')+'">'+(net<0?'-':'+')+'Rp '+rp(net)+'</b>)</span>';
-    };
 
     // 3. Auto-Categories & Top Expense This Month
     var curYM = todayStr().slice(0,7);
