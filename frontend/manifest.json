@@ -1,0 +1,19 @@
+{
+  "name": "Merlin Paylater",
+  "short_name": "Merlin",
+  "description": "Smart Financial & Paylater Tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070b1f",
+  "theme_color": "#070b1f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

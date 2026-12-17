@@ -1,11 +1,58 @@
 var SHEET_NAME = "Paylater";
 var NUM_COLS = 6;
 
-function doGet() {
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var action = e && e.parameter && e.parameter.action ? String(e.parameter.action) : '';
+  if (action === 'init' || action === 'getTransactions') {
+    try {
+      return jsonOut_({
+        ok: true,
+        data: getTransactions(),
+        config: getAppConfig()
+      });
+    } catch (err) {
+      return jsonOut_({ ok: false, error: err && err.message ? err.message : 'Gagal memuat data.' });
+    }
+  }
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle("Merlin Paylater's")
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function doPost(e) {
+  try {
+    var body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
+    var action = body.action || '';
+    if (action === 'simpan') {
+      var res = simpanTransaksi(body.data);
+      return jsonOut_({ ok: true, status: res.status, data: res.data });
+    }
+    if (action === 'edit') {
+      var resEdit = editTransaksi(body.id, body.data);
+      return jsonOut_({ ok: true, status: resEdit.status, data: resEdit.data });
+    }
+    if (action === 'hapus') {
+      var resDel = hapusTransaksiSatu(body.id);
+      return jsonOut_({ ok: true, status: resDel.status, data: resDel.data });
+    }
+    if (action === 'clear') {
+      var resClr = clearSemuaTransaksi();
+      return jsonOut_({ ok: true, status: resClr.status, data: resClr.data });
+    }
+    if (action === 'saveConfig') {
+      var cfg = saveAppConfig(body.config);
+      return jsonOut_({ ok: true, config: cfg });
+    }
+    return jsonOut_({ ok: false, error: 'Aksi tidak dikenal.' });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: err && err.message ? err.message : 'Terjadi kesalahan server.' });
+  }
 }
 
 function getSpreadsheet_() {
@@ -152,4 +199,23 @@ function editTransaksi(id, data) {
     }
     return { status: "not_found", data: readAll_(sheet) };
   });
+}
+
+function getAppConfig() {
+  try {
+    var raw = PropertiesService.getScriptProperties().getProperty('MERLIN_CONFIG');
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveAppConfig(cfg) {
+  if (!cfg || typeof cfg !== 'object') throw new Error("Konfigurasi tidak valid.");
+  var clean = {
+    limit: Math.max(0, Number(cfg.limit) || 0),
+    dueDay: Math.min(31, Math.max(0, Math.round(Number(cfg.dueDay) || 0)))
+  };
+  PropertiesService.getScriptProperties().setProperty('MERLIN_CONFIG', JSON.stringify(clean));
+  return clean;
 }

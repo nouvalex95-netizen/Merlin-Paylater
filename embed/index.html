@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Merlin Paylater's</title>
+<meta name="description" content="Smart Financial & Paylater Tracker">
+<meta name="theme-color" content="#070b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Merlin">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#070b1f;color:#f1f5ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
+  iframe{border:0;width:100%;height:100%;display:block;position:relative;z-index:1}
+  #splash{
+    position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 20% 15%,#1e3a8a 0%,#070b1f 62%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+    transition:opacity .35s ease,visibility .35s ease;
+  }
+  #splash.done{opacity:0;visibility:hidden;pointer-events:none}
+  #splash img{width:4.75rem;height:4.75rem;border-radius:1.2rem;box-shadow:0 12px 32px rgba(37,99,235,.45)}
+  #splash h1{font-size:1.25rem;font-weight:800;letter-spacing:.02em}
+  #splash p{font-size:.82rem;color:#94a3b8}
+  .bar{width:9rem;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bar i{display:block;width:45%;height:100%;border-radius:99px;background:linear-gradient(90deg,#60a5fa,#2dd4bf);animation:ld 1.1s ease-in-out infinite alternate}
+  @keyframes ld{from{transform:translateX(-15%)}to{transform:translateX(135%)}}
+  @media (prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite">
+  <img src="./icon.svg" alt="Ikon Merlin Paylater">
+  <h1>Merlin Paylater</h1>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <p>Menyiapkan aplikasi…</p>
+</div>
+
+<!-- GANTI src jika URL deployment /exec berubah -->
+<iframe id="app-frame" src="https://script.google.com/macros/s/AKfycbwcT7xXLR53s_mU4p1PBjw6oVu8u8h1LuhrOWKogHyjvv6hba7wmkotgJ237TgZ0RXo/exec" allow="clipboard-write" title="Merlin Paylater's"></iframe>
+
+<script>
+  (function(){
+    var sp = document.getElementById('splash');
+    var fr = document.getElementById('app-frame');
+    function hide(){ sp.classList.add('done'); }
+    fr.addEventListener('load', hide);
+    setTimeout(hide, 3500);
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+  })();
+</script>
+</body>
+</html>
