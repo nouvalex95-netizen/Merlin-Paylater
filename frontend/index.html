@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-mode="aurora" data-accent="blue">
+<html lang="id" data-mode="onepiece" data-accent="blue">
 <head>
 <meta charset="UTF-8">
 <title>Merlin Paylater's</title>
@@ -11,10 +11,10 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<meta name="theme-color" content="#070b1f" id="meta-theme">
+<meta name="theme-color" content="#071324" id="meta-theme">
 <script>
   try{
-    var _t=JSON.parse(localStorage.getItem('merlin_theme_v1')||'{}');
+    var _t=JSON.parse(localStorage.getItem('merlin_theme_v2')||'{}');
     if(_t.mode) document.documentElement.setAttribute('data-mode',_t.mode);
     if(_t.accent) document.documentElement.setAttribute('data-accent',_t.accent);
     if(localStorage.getItem('merlin_privacy_v1')==='1') document.documentElement.setAttribute('data-privacy','1');
@@ -71,6 +71,119 @@
     --debit:#ff4d8d; --kredit:#2dffb3; --warn:#facc15;
     --r-sm:.45rem; --r-md:.65rem; --r-lg:.9rem;
   }
+
+  /* One Piece 3D — Grand Line Theme */
+  html[data-mode="onepiece"]{
+    color-scheme:dark;
+    --bg:#071324; --fg:#fef9ef; --muted:#c5d4ea; --faint:#89a3c7;
+    --glass:rgba(11,27,52,.8); --glass-hi:rgba(18,41,76,.9); --border:rgba(251,191,36,.32);
+    --inp-bg:rgba(5,14,29,.78); --nav-bg:rgba(7,19,36,.92); --modal-bg:rgba(10,25,48,.97);
+    --toast-bg:rgba(10,24,46,.96); --toast-fg:#fef9ef;
+    --primary:#fbbf24; --secondary:#f97316; --accent:#38bdf8;
+    --acc-1:#dc2626; --acc-2:#d97706; --acc-glow:rgba(251,191,36,.42);
+    --debit:#fb7185; --kredit:#34d399; --warn:#fbbf24; --danger:#e11d48;
+  }
+
+  /* ===== One Piece Ocean & Compass Background ===== */
+  .op-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
+  html[data-mode="onepiece"] .op-bg{display:block}
+  html[data-mode="onepiece"] .aurora i{opacity:.28}
+  .op-compass{
+    position:absolute;top:-4rem;right:-4rem;width:19rem;height:19rem;opacity:.12;color:#fbbf24;
+    animation:compassSpin 48s linear infinite;
+  }
+  @keyframes compassSpin{to{transform:rotate(360deg)}}
+  .op-waves{position:absolute;left:0;right:0;bottom:0;height:9rem;opacity:.32;overflow:hidden}
+  .op-wave{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:waveMove 12s linear infinite}
+  .op-wave.w2{opacity:.55;bottom:-8px;animation-duration:18s;animation-direction:reverse}
+  @keyframes waveMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+  /* ===== 3D Interactive Perspective, Tilt & Tactile Depth ===== */
+  .saldo-stage{perspective:950px}
+  .saldo{
+    transform-style:preserve-3d;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow var(--t-base);
+    will-change:transform;
+  }
+  .saldo.tilting{transition:transform .06s linear}
+  .saldo::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    background:radial-gradient(circle 14rem at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 65%);
+    transition:opacity .25s;
+  }
+  .saldo.tilting::after,.saldo:hover::after{opacity:1}
+  .op-ribbon{
+    display:none;align-items:center;justify-content:space-between;gap:var(--s2);
+    margin:-.35rem 0 .7rem;padding:.3rem .65rem;border-radius:var(--r-sm);
+    background:linear-gradient(90deg,rgba(220,38,38,.28),rgba(217,119,6,.22));
+    border:1px dashed rgba(251,191,36,.48);font-size:.68rem;font-weight:800;letter-spacing:.14em;color:#fde68a;text-transform:uppercase;
+  }
+  html[data-mode="onepiece"] .op-ribbon{display:flex}
+  html[data-mode="onepiece"] .saldo{
+    box-shadow:0 16px 38px rgba(0,0,0,.45),0 0 0 1px rgba(251,191,36,.24),inset 0 1px 0 rgba(254,243,199,.25);
+  }
+  html[data-mode="onepiece"] .card{
+    box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(251,191,36,.16);
+  }
+  html[data-mode="onepiece"] .btn:not(.ghost){
+    box-shadow:0 5px 0 rgba(127,29,29,.9),0 10px 22px rgba(220,38,38,.32);
+  }
+  html[data-mode="onepiece"] .btn.wa{
+    box-shadow:0 5px 0 rgba(6,78,59,.9),0 10px 22px rgba(16,185,129,.28);
+  }
+  html[data-mode="onepiece"] .btn:not(.ghost):active:not(:disabled){
+    transform:translateY(3px) scale(.99);box-shadow:0 2px 0 rgba(127,29,29,.9);
+  }
+  html[data-mode="onepiece"] .fab{
+    box-shadow:0 5px 0 rgba(127,29,29,.92),0 12px 26px rgba(251,191,36,.35);
+  }
+  html[data-mode="onepiece"] .logo{
+    background:linear-gradient(135deg,#dc2626,#f59e0b);
+    box-shadow:0 6px 18px rgba(251,191,36,.45),inset 0 1px 0 rgba(255,255,255,.35);
+    animation:hatBob 3.4s ease-in-out infinite;
+  }
+  @keyframes hatBob{50%{transform:translateY(-3px) rotate(-4deg)}}
+
+  /* ===== One Piece 3D Log Pose Loading Overlay ===== */
+  #op-loader{
+    position:fixed;inset:0;z-index:95;
+    background:radial-gradient(circle at 50% 35%,#132f57 0%,#071324 72%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;
+    transition:opacity .45s ease,transform .45s ease,visibility .45s ease;
+    overflow:hidden;
+  }
+  #op-loader.done{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+  .logpose-stage{position:relative;width:7.5rem;height:7.5rem;perspective:650px;display:flex;align-items:center;justify-content:center}
+  .lp-ring{
+    position:absolute;inset:0;border-radius:50%;border:3px solid rgba(251,191,36,.7);
+    box-shadow:0 0 22px rgba(251,191,36,.35),inset 0 0 14px rgba(56,189,248,.25);
+    animation:orbit3d 2.4s linear infinite;
+  }
+  .lp-ring.r2{
+    inset:10px;border-color:rgba(56,189,248,.75);border-style:dashed;
+    animation:orbit3d2 3.2s linear infinite;
+  }
+  .lp-core{
+    width:4.4rem;height:4.4rem;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 55%,#b91c1c 100%);
+    box-shadow:0 0 28px rgba(251,191,36,.55),inset 0 -6px 12px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.1rem;
+    animation:coreFloat 1.8s ease-in-out infinite;
+  }
+  .lp-needle{
+    position:absolute;width:4px;height:68%;border-radius:99px;
+    background:linear-gradient(180deg,#ef4444 0 50%,#e2e8f0 50% 100%);
+    animation:needleSeek 2s cubic-bezier(.45,.05,.55,.95) infinite;opacity:.85;
+  }
+  @keyframes orbit3d{0%{transform:rotateX(62deg) rotateZ(0deg)}100%{transform:rotateX(62deg) rotateZ(360deg)}}
+  @keyframes orbit3d2{0%{transform:rotateY(64deg) rotateZ(360deg)}100%{transform:rotateY(64deg) rotateZ(0deg)}}
+  @keyframes coreFloat{50%{transform:translateY(-6px) scale(1.05)}}
+  @keyframes needleSeek{0%{transform:rotate(-28deg)}35%{transform:rotate(140deg)}70%{transform:rotate(32deg)}100%{transform:rotate(-28deg)}}
+  .op-load-title{font-size:1.15rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fde68a;text-shadow:0 2px 12px rgba(251,191,36,.4)}
+  .op-load-sub{font-size:.86rem;color:#bae6fd;min-height:1.3em}
+  .op-load-bar{width:11rem;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid rgba(251,191,36,.35)}
+  .op-load-bar i{display:block;width:42%;height:100%;border-radius:99px;background:linear-gradient(90deg,#dc2626,#fbbf24,#38bdf8);animation:sailBar 1.15s ease-in-out infinite alternate}
+  @keyframes sailBar{from{transform:translateX(-15%)}to{transform:translateX(155%)}}
 
   html{-webkit-text-size-adjust:100%}
   body{
@@ -289,7 +402,7 @@
   }
   .item.dragging{transition:none}
   .item:hover{background:var(--glass-hi)}
-  @keyframes in{from{opacity:0;transform:translateY(10px)}}
+  @keyframes in{from{opacity:0;transform:perspective(650px) rotateX(-10deg) translateY(14px)}}
   .ico{width:2.5rem;height:2.5rem;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
   .ico.d{background:rgba(244,63,94,.16);color:var(--debit)}
   .ico.k{background:rgba(16,185,129,.16);color:var(--kredit)}
@@ -435,17 +548,47 @@
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-strawhat" viewBox="0 0 24 24"><path d="M2 15.5c3.5 1.8 16.5 1.8 20 0"/><path d="M5.5 15c.6-4.5 2.7-8 6.5-8s5.9 3.5 6.5 8"/><path d="M6.2 12.6c2.8.8 8.8.8 11.6 0"/></symbol>
 </svg>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="op-bg" aria-hidden="true">
+  <svg class="op-compass" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="100" cy="100" r="88" stroke-dasharray="6 6"/>
+    <circle cx="100" cy="100" r="62"/>
+    <path d="M100 6 L112 88 L194 100 L112 112 L100 194 L88 112 L6 100 L88 88 Z" fill="currentColor" fill-opacity=".18"/>
+    <path d="M36 36 L94 94 M164 36 L106 94 M164 164 L106 106 M36 164 L94 106"/>
+  </svg>
+  <div class="op-waves">
+    <svg class="op-wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,64 C150,110 350,10 600,64 C850,118 1050,18 1200,64 L1200,120 L0,120 Z" fill="#38bdf8"/></svg>
+    <svg class="op-wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,76 C200,20 400,115 600,70 C800,25 1000,110 1200,72 L1200,120 L0,120 Z" fill="#1d4ed8"/></svg>
+  </div>
+</div>
+
+<!-- One Piece 3D Log Pose Loading Screen -->
+<div id="op-loader" role="status" aria-live="polite" aria-label="Memuat aplikasi Merlin Paylater">
+  <div class="logpose-stage" aria-hidden="true">
+    <div class="lp-ring"></div>
+    <div class="lp-ring r2"></div>
+    <div class="lp-needle"></div>
+    <div class="lp-core"><svg class="i"><use href="#i-strawhat"/></svg></div>
+  </div>
+  <p class="op-load-title">Grand Line Vault</p>
+  <p class="op-load-sub" id="op-load-sub">Mengkalibrasi Log Pose…</p>
+  <div class="op-load-bar" aria-hidden="true"><i></i></div>
+  <div class="op-waves" aria-hidden="true" style="height:6.5rem;opacity:.45">
+    <svg class="op-wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,64 C150,110 350,10 600,64 C850,118 1050,18 1200,64 L1200,120 L0,120 Z" fill="#38bdf8"/></svg>
+    <svg class="op-wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,76 C200,20 400,115 600,70 C800,25 1000,110 1200,72 L1200,120 L0,120 Z" fill="#fbbf24"/></svg>
+  </div>
+</div>
 <div class="burst" id="burst" aria-hidden="true"></div>
 <div class="saved-pop" id="saved-pop" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
 
 <header class="header">
   <div class="topbar">
     <div class="brand">
-      <div class="logo" aria-hidden="true"><svg class="i"><use href="#i-wallet"/></svg></div>
-      <div><h1>Merlin Paylater</h1><p>Smart Financial Tracker</p></div>
+      <div class="logo" aria-hidden="true"><svg class="i" id="brand-ico"><use href="#i-strawhat"/></svg></div>
+      <div><h1>Merlin Paylater</h1><p id="brand-sub">Grand Line Bounty Tracker</p></div>
     </div>
     <div class="top-actions">
       <button type="button" class="icon-btn" id="btn-privacy" aria-pressed="false" aria-label="Sembunyikan saldo" title="Mode Privasi (Sembunyikan Saldo)">
@@ -460,7 +603,9 @@
     </div>
   </div>
 
-  <section class="saldo glass" aria-label="Ringkasan saldo">
+  <div class="saldo-stage">
+  <section class="saldo glass" id="saldo-card" aria-label="Ringkasan saldo">
+    <div class="op-ribbon" aria-hidden="true"><span>WANTED • MERLIN VAULT</span><span>฿ BERRY LOG</span></div>
     <div class="saldo-top">
       <p class="lbl">Sisa Saldo (Kredit − Debit)</p>
       <span class="pill num priv" id="saldo-compact">Rp 0</span>
@@ -508,6 +653,7 @@
       </div>
     </div>
   </section>
+  </div>
 </header>
 
 <main class="wrap">
@@ -651,9 +797,10 @@
       <div class="field">
         <label id="lbl-mode">Gaya Tampilan</label>
         <div class="seg small" id="theme-modes" role="group" aria-labelledby="lbl-mode" style="margin-bottom:0">
-          <button type="button" data-mode="aurora" aria-pressed="true">Aurora</button>
+          <button type="button" data-mode="onepiece" aria-pressed="true">One Piece</button>
+          <button type="button" data-mode="aurora" aria-pressed="false">Aurora</button>
           <button type="button" data-mode="light" aria-pressed="false">Terang</button>
-          <button type="button" data-mode="cyber" aria-pressed="false">Cyberpunk</button>
+          <button type="button" data-mode="cyber" aria-pressed="false">Cyber</button>
         </div>
       </div>
       <div class="field" style="margin-bottom:0">
@@ -775,7 +922,7 @@
   var NOMOR_WA = "6287824196748";
   var CACHE_KEY = "merlin_tx_v1";
   var CFG_KEY = "merlin_cfg_v1";
-  var THEME_KEY = "merlin_theme_v1";
+  var THEME_KEY = "merlin_theme_v2";
   var PRIV_KEY = "merlin_privacy_v1";
   var PIN_KEY = "merlin_pin_v1";
   var KETERANGAN = ['Biaya Bensin (BBM)','Salary','Belanja Bulanan','Makan / Jajan','Tagihan Listrik / Wifi'];
@@ -796,7 +943,7 @@
   var tipe = 'DEBIT', filter = 'ALL', catFilter = 'ALL', activeTab = 'home';
   var data = [], editId = null, busy = false, pinEnabled = false, savedPin = '';
   var cfg = { limit: 0, dueDay: 0 };
-  var theme = { mode: 'aurora', accent: 'blue' };
+  var theme = { mode: 'onepiece', accent: 'blue' };
   var $ = function(id){ return document.getElementById(id); };
   function ic(n){ return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; }
 
@@ -831,8 +978,11 @@
     if(accent) theme.accent = accent;
     document.documentElement.setAttribute('data-mode', theme.mode);
     document.documentElement.setAttribute('data-accent', theme.accent);
-    var mc = theme.mode === 'light' ? '#eef2ff' : (theme.mode === 'cyber' ? '#06050e' : '#070b1f');
+    var mc = theme.mode === 'light' ? '#eef2ff' : (theme.mode === 'cyber' ? '#06050e' : (theme.mode === 'onepiece' ? '#071324' : '#070b1f'));
     $('meta-theme').setAttribute('content', mc);
+    var isOp = theme.mode === 'onepiece';
+    var bi = $('brand-ico'); if(bi) bi.firstElementChild.setAttribute('href', isOp ? '#i-strawhat' : '#i-wallet');
+    var bs = $('brand-sub'); if(bs) bs.textContent = isOp ? 'Grand Line Bounty Tracker' : 'Smart Financial Tracker';
     Array.prototype.forEach.call($('theme-modes').children, function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === theme.mode);
     });
@@ -840,6 +990,53 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-acc') === theme.accent);
     });
     if(save !== false){ try{ localStorage.setItem(THEME_KEY, JSON.stringify(theme)); }catch(e){} }
+  }
+
+  // ---- One Piece Log Pose Loader & 3D Card Tilt ----
+  var opLoadMsgs = ['Mengkalibrasi Log Pose…', 'Berlayar menuju Grand Line…', 'Menghitung Bounty Berry…'];
+  var opLoadTimer = null, opLoadStart = Date.now();
+  function showOpLoader(){
+    var el = $('op-loader'); if(!el) return;
+    opLoadStart = Date.now();
+    el.classList.remove('done');
+    var step = 0;
+    $('op-load-sub').textContent = opLoadMsgs[0];
+    clearInterval(opLoadTimer);
+    opLoadTimer = setInterval(function(){
+      step = (step + 1) % opLoadMsgs.length;
+      $('op-load-sub').textContent = opLoadMsgs[step];
+    }, 900);
+  }
+  function hideOpLoader(){
+    var el = $('op-loader'); if(!el) return;
+    var wait = reduced() ? 0 : Math.max(0, 750 - (Date.now() - opLoadStart));
+    setTimeout(function(){
+      clearInterval(opLoadTimer);
+      el.classList.add('done');
+    }, wait);
+  }
+  function bind3DTilt(){
+    var card = $('saldo-card'); if(!card) return;
+    function tilt(clientX, clientY){
+      if(reduced()) return;
+      var r = card.getBoundingClientRect();
+      var px = (clientX - r.left) / r.width;
+      var py = (clientY - r.top) / r.height;
+      var rx = (0.5 - py) * 11;
+      var ry = (px - 0.5) * 13;
+      card.classList.add('tilting');
+      card.style.setProperty('--mx', Math.round(px * 100) + '%');
+      card.style.setProperty('--my', Math.round(py * 100) + '%');
+      card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(6px)';
+    }
+    function reset(){
+      card.classList.remove('tilting');
+      card.style.transform = '';
+    }
+    card.addEventListener('pointermove', function(e){ if(e.pointerType !== 'touch') tilt(e.clientX, e.clientY); });
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('touchmove', function(e){ if(e.touches.length === 1) tilt(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+    card.addEventListener('touchend', reset, {passive:true});
   }
 
   // ---- Privacy Mode & PIN Gate ----
@@ -883,7 +1080,9 @@
     var pop = $('saved-pop');
     pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go');
     var box = $('burst'); box.innerHTML = '';
-    var cols = ['#60a5fa','#34d399','#a78bfa','#fbbf24','#2dd4bf','#fb7185'];
+    var cols = theme.mode === 'onepiece'
+      ? ['#fbbf24','#dc2626','#38bdf8','#f59e0b','#fde68a','#ef4444']
+      : ['#60a5fa','#34d399','#a78bfa','#fbbf24','#2dd4bf','#fb7185'];
     for(var i=0;i<18;i++){
       var p = document.createElement('i');
       p.className = 'confetti';
@@ -961,6 +1160,7 @@
     $('loading-home').hidden=!on; $('recent-list').hidden=on;
     $('list').setAttribute('aria-busy',on?'true':'false');
     $('icon-refresh').parentNode.className='icon-btn'+(on?' spin':'');
+    if(!on) hideOpLoader();
   }
 
   var cuFrame;
@@ -1456,11 +1656,14 @@
   // ---- Init ----
   function init(){
     // Load saved theme & config
+    showOpLoader();
+    setTimeout(hideOpLoader, 4500);
+    bind3DTilt();
     try{
       var st = JSON.parse(localStorage.getItem(THEME_KEY)||'null');
       if(st) applyTheme(st.mode, st.accent, false);
-      else applyTheme('aurora', 'blue', false);
-    }catch(e){ applyTheme('aurora','blue',false); }
+      else applyTheme('onepiece', 'blue', false);
+    }catch(e){ applyTheme('onepiece','blue',false); }
     try{
       var sc = JSON.parse(localStorage.getItem(CFG_KEY)||'null');
       if(sc){ cfg.limit = Number(sc.limit)||0; cfg.dueDay = Number(sc.dueDay)||0; }
@@ -1498,7 +1701,7 @@
       toast(next ? 'Mode Privasi aktif (saldo disembunyikan)' : 'Saldo ditampilkan');
     };
     $('btn-batal').onclick = resetForm;
-    $('btn-refresh').onclick = function(){ loadData(false); };
+    $('btn-refresh').onclick = function(){ showOpLoader(); loadData(false); };
     $('btn-see-all').onclick = function(){ switchTab('history'); window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'}); };
     $('due-pill').onclick = function(){
       switchTab('more');
@@ -1508,9 +1711,9 @@
 
     // Quick theme cycle button in header + full selectors in Pengaturan
     $('btn-quick-theme').onclick = function(){
-      var order = ['aurora','light','cyber'];
+      var order = ['onepiece','aurora','light','cyber'];
       var next = order[(order.indexOf(theme.mode) + 1) % order.length];
-      var names = { aurora:'Tema Aurora Gelap', light:'Mode Terang', cyber:'Tema Neon Cyberpunk' };
+      var names = { onepiece:'Tema One Piece 3D', aurora:'Tema Aurora Gelap', light:'Mode Terang', cyber:'Tema Neon Cyberpunk' };
       applyTheme(next, null, true);
       toast(names[next]);
     };
