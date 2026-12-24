@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-mode="onepiece" data-accent="blue">
+<html lang="id" data-mode="robotic" data-accent="blue">
 <head>
 <meta charset="UTF-8">
 <title>Merlin Paylater's</title>
@@ -11,10 +11,11 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<meta name="theme-color" content="#071324" id="meta-theme">
+<meta name="theme-color" content="#040a18" id="meta-theme">
 <script>
   try{
-    var _t=JSON.parse(localStorage.getItem('merlin_theme_v2')||'{}');
+    var _t=JSON.parse(localStorage.getItem('merlin_theme_v3')||'{}');
+    if(_t.mode==='aurora') _t.mode='robotic';
     if(_t.mode) document.documentElement.setAttribute('data-mode',_t.mode);
     if(_t.accent) document.documentElement.setAttribute('data-accent',_t.accent);
     if(localStorage.getItem('merlin_privacy_v1')==='1') document.documentElement.setAttribute('data-privacy','1');
@@ -83,6 +84,145 @@
     --acc-1:#dc2626; --acc-2:#d97706; --acc-glow:rgba(251,191,36,.42);
     --debit:#fb7185; --kredit:#34d399; --warn:#fbbf24; --danger:#e11d48;
   }
+
+  /* Robotic 3D — Mecha OS Theme (replaces Aurora) */
+  html[data-mode="robotic"]{
+    color-scheme:dark;
+    --bg:#040a18; --fg:#eff6ff; --muted:#a9c3e8; --faint:#6e8cb8;
+    --glass:rgba(9,20,44,.82); --glass-hi:rgba(15,32,68,.92); --border:rgba(56,189,248,.34);
+    --inp-bg:rgba(3,9,22,.82); --nav-bg:rgba(5,12,28,.92); --modal-bg:rgba(8,18,40,.97);
+    --toast-bg:rgba(6,15,34,.96); --toast-fg:#eff6ff;
+    --primary:#38bdf8; --secondary:#818cf8; --accent:#22d3ee;
+    --acc-1:#0284c7; --acc-2:#4f46e5; --acc-glow:rgba(56,189,248,.45);
+    --debit:#fb7185; --kredit:#34d399; --warn:#fbbf24; --danger:#e11d48;
+  }
+
+  /* ===== 3D Robotic Animated Wallpaper (Perspective Grid + Circuits + Gyro HUD) ===== */
+  .rb-bg{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none;
+    background:radial-gradient(circle at 50% 18%,#0f2952 0%,#06132b 52%,#030816 100%);
+  }
+  html[data-mode="robotic"] .rb-bg{display:block}
+  html[data-mode="robotic"] .aurora{display:none}
+  .rb-grid-wrap{
+    position:absolute;left:-35%;right:-35%;bottom:-12%;height:46vh;
+    perspective:360px;overflow:hidden;opacity:.45;
+  }
+  .rb-grid{
+    width:100%;height:200%;
+    background-image:
+      linear-gradient(rgba(56,189,248,.34) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(56,189,248,.34) 1px,transparent 1px);
+    background-size:38px 38px;
+    transform:rotateX(68deg);transform-origin:50% 0%;
+    animation:rbGridMove 3.2s linear infinite;
+  }
+  @keyframes rbGridMove{from{background-position:0 0}to{background-position:0 38px}}
+  .rb-circuits{position:absolute;inset:0;width:100%;height:100%;opacity:.32}
+  .rb-pulse{stroke-dasharray:14 70;animation:rbFlow 4.2s linear infinite}
+  .rb-pulse.p2{animation-duration:5.6s;animation-delay:-2s}
+  @keyframes rbFlow{to{stroke-dashoffset:-84}}
+  .rb-gyro{
+    position:absolute;top:-3rem;right:-3rem;width:17rem;height:17rem;opacity:.22;color:#38bdf8;
+    animation:compassSpin 30s linear infinite;
+  }
+  .rb-scan{
+    position:absolute;left:0;right:0;height:3px;top:0;
+    background:linear-gradient(90deg,transparent,rgba(34,211,238,.75),transparent);
+    box-shadow:0 0 18px rgba(34,211,238,.7);opacity:.45;
+    animation:rbScan 7.5s ease-in-out infinite;
+  }
+  @keyframes rbScan{0%{transform:translateY(-10vh)}100%{transform:translateY(105vh)}}
+  .rb-sparks{position:absolute;inset:0}
+  .rb-sparks i{
+    position:absolute;bottom:-8px;width:3px;height:12px;border-radius:99px;
+    background:linear-gradient(180deg,#38bdf8,transparent);box-shadow:0 0 10px #22d3ee;opacity:0;
+    animation:emberRise 7s linear infinite;
+  }
+  .rb-sparks i:nth-child(1){left:12%;animation-delay:0s}
+  .rb-sparks i:nth-child(2){left:34%;animation-delay:1.8s;animation-duration:8.5s}
+  .rb-sparks i:nth-child(3){left:62%;animation-delay:3.2s}
+  .rb-sparks i:nth-child(4){left:84%;animation-delay:4.7s;animation-duration:6.5s}
+
+  /* Robotic 3D HUD Card, Buttons & Ribbon */
+  .rb-ribbon{
+    display:none;align-items:center;justify-content:space-between;gap:var(--s2);
+    margin:-.35rem 0 .7rem;padding:.3rem .65rem;border-radius:var(--r-sm);
+    background:linear-gradient(90deg,rgba(2,132,199,.28),rgba(79,70,229,.22));
+    border:1px solid rgba(56,189,248,.48);font-size:.68rem;font-weight:800;letter-spacing:.14em;color:#bae6fd;text-transform:uppercase;
+    font-family:'Consolas','Courier New',ui-monospace,monospace;
+  }
+  html[data-mode="robotic"] .rb-ribbon{display:flex}
+  html[data-mode="robotic"] .saldo{
+    box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 0 1px rgba(56,189,248,.28),inset 0 1px 0 rgba(186,230,253,.28);
+  }
+  html[data-mode="robotic"] .saldo::before{
+    content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-top:2px solid #22d3ee;border-left:2px solid #22d3ee;pointer-events:none;
+  }
+  html[data-mode="robotic"] .btn:not(.ghost){
+    box-shadow:0 5px 0 rgba(30,58,138,.92),0 10px 24px rgba(56,189,248,.32);
+  }
+  html[data-mode="robotic"] .btn.wa{
+    box-shadow:0 5px 0 rgba(6,78,59,.9),0 10px 22px rgba(16,185,129,.28);
+  }
+  html[data-mode="robotic"] .btn:not(.ghost):active:not(:disabled){
+    transform:translateY(3px) scale(.99);box-shadow:0 2px 0 rgba(30,58,138,.92);
+  }
+  html[data-mode="robotic"] .logo{
+    background:linear-gradient(135deg,#0284c7,#4f46e5);
+    box-shadow:0 0 18px rgba(56,189,248,.5),inset 0 1px 0 rgba(255,255,255,.35);
+    animation:hatBob 3s ease-in-out infinite;
+  }
+  html[data-mode="robotic"] #op-loader{
+    background:radial-gradient(circle at 50% 35%,#0f2952 0%,#040a18 72%);
+  }
+  html[data-mode="robotic"] .lp-ring{border-color:rgba(56,189,248,.82);box-shadow:0 0 24px rgba(56,189,248,.45)}
+  html[data-mode="robotic"] .lp-ring.r2{border-color:rgba(129,140,248,.85)}
+  html[data-mode="robotic"] .lp-hero{border-color:rgba(56,189,248,.9);box-shadow:0 0 34px rgba(56,189,248,.55),0 14px 26px rgba(0,0,0,.6)}
+  html[data-mode="robotic"] .op-load-title{color:#bae6fd;text-shadow:0 0 14px rgba(56,189,248,.65)}
+  html[data-mode="robotic"] .op-load-bar{border-color:rgba(56,189,248,.45)}
+  html[data-mode="robotic"] .op-load-bar i{background:linear-gradient(90deg,#0284c7,#22d3ee,#818cf8)}
+  html[data-mode="robotic"] .loader-op-waves{display:none}
+
+  /* 3D Robotic Bottom Nav & FAB Icons */
+  .rb-ico{display:none;width:2.1rem;height:2.1rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:transform .28s cubic-bezier(.2,.9,.25,1),filter .28s}
+  .fab .rb-ico{width:2.35rem;height:2.35rem}
+  html[data-mode="robotic"] .bnav .std-ico,html[data-mode="robotic"] .fab .std-ico{display:none}
+  html[data-mode="robotic"] .bnav .rb-ico,html[data-mode="robotic"] .fab .rb-ico{display:block}
+  html[data-mode="robotic"] .bnav{
+    border-top:1px solid rgba(56,189,248,.36);
+    box-shadow:0 -10px 30px rgba(0,0,0,.5);
+  }
+  html[data-mode="robotic"] .bnav button{perspective:450px;position:relative}
+  html[data-mode="robotic"] .bnav button:hover .rb-ico{transform:translateY(-4px) scale(1.12) rotateY(10deg)}
+  html[data-mode="robotic"] .bnav button:active .rb-ico{transform:scale(.92)}
+  html[data-mode="robotic"] .bnav button[aria-current="page"]{
+    background:linear-gradient(180deg,rgba(56,189,248,.2),rgba(79,70,229,.14));
+    box-shadow:inset 0 1px 0 rgba(56,189,248,.4);
+  }
+  html[data-mode="robotic"] .bnav button[aria-current="page"] .rb-ico{
+    animation:navFloat3D 2.4s ease-in-out infinite;
+    filter:drop-shadow(0 0 10px rgba(56,189,248,.75)) drop-shadow(0 5px 8px rgba(0,0,0,.5));
+  }
+  html[data-mode="robotic"] .bnav button[aria-current="page"]::after{
+    content:"";position:absolute;bottom:3px;width:1.4rem;height:3px;border-radius:99px;
+    background:linear-gradient(90deg,#22d3ee,#818cf8);box-shadow:0 0 10px #22d3ee;
+  }
+  html[data-mode="robotic"] .fab{
+    width:3.65rem;height:3.65rem;
+    background:radial-gradient(circle at 30% 25%,#0284c7,#1e3a8a 70%,#0f172a);
+    border:2px solid rgba(56,189,248,.85);
+    animation:rbFabFloat 2.6s ease-in-out infinite;
+  }
+  @keyframes rbFabFloat{
+    0%,100%{transform:translateY(0);box-shadow:0 5px 0 rgba(15,23,42,.95),0 10px 26px rgba(56,189,248,.55)}
+    50%{transform:translateY(-5px);box-shadow:0 9px 0 rgba(15,23,42,.85),0 18px 34px rgba(34,211,238,.65)}
+  }
+  .rb-visor-scan{animation:rbVisor 2.4s ease-in-out infinite alternate}
+  @keyframes rbVisor{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+  .rb-radar-spin{transform-origin:32px 32px;animation:compassSpin 4s linear infinite}
+  .rb-sig-pulse{animation:rbSig 1.8s ease-in-out infinite}
+  @keyframes rbSig{0%,100%{opacity:.3}50%{opacity:1}}
 
   /* ===== One Piece Animated Grand Line Wallpaper ===== */
   .op-bg{
@@ -637,9 +777,40 @@
   <symbol id="i-wanted" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="7.5" y="7" width="9" height="6.5" rx="1"/><path d="M8 16.5h8M9.5 19h5"/></symbol>
   <symbol id="i-denden" viewBox="0 0 24 24"><path d="M4 17c0-3 2.5-5 5.5-5h6c2.5 0 4.5 1.8 4.5 4.2 0 1.6-1.2 2.8-2.8 2.8H6.5C5 19 4 18.2 4 17z"/><circle cx="14.5" cy="12" r="4.5"/><path d="M14.5 12a2 2 0 1 1 2-2"/><path d="M7 12V7.5M10 12V8"/><circle cx="7" cy="6.5" r="1.2"/><circle cx="10" cy="7" r="1.2"/><path d="M11 7.2c1.8-1.4 5.2-1.4 7 0"/></symbol>
   <symbol id="i-devilfruit" viewBox="0 0 24 24"><path d="M12 6c4.5 0 7.5 3.2 7.5 7.5S16.5 21 12 21s-7.5-3.2-7.5-7.5S7.5 6 12 6z"/><path d="M12 6c0-2 1.2-3.5 3-3.5 1.1 0 2 .8 2 1.8 0 .9-.7 1.5-1.5 1.5"/><path d="M9.5 11.5c0-1.2 1-2 2.2-2 1.4 0 2.3 1 2.3 2.3 0 1.6-1.3 2.7-2.8 2.7-1.1 0-1.9-.6-2.1-1.5"/><path d="M14.5 15.5c.8.3 1.5 1 1.5 1.9 0 1.1-.9 1.9-2 1.9"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
 </svg>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<!-- 3D Robotic Animated Wallpaper -->
+<div class="rb-bg" aria-hidden="true">
+  <svg class="rb-circuits" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" fill="none">
+    <g stroke="#38bdf8" stroke-width="1.2" opacity=".35">
+      <path d="M0 140 H90 L130 180 H260"/>
+      <path d="M400 220 H290 L250 260 H120"/>
+      <path d="M0 440 H110 L150 480 H320"/>
+      <path d="M400 560 H260 L220 520 H70"/>
+    </g>
+    <g stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round">
+      <path class="rb-pulse" d="M0 140 H90 L130 180 H260"/>
+      <path class="rb-pulse p2" d="M400 220 H290 L250 260 H120"/>
+      <path class="rb-pulse" d="M0 440 H110 L150 480 H320"/>
+      <path class="rb-pulse p2" d="M400 560 H260 L220 520 H70"/>
+    </g>
+    <g fill="#38bdf8" opacity=".6">
+      <circle cx="90" cy="140" r="3"/><circle cx="260" cy="180" r="3.5"/><circle cx="290" cy="220" r="3"/>
+      <circle cx="120" cy="260" r="3.5"/><circle cx="150" cy="480" r="3"/><circle cx="220" cy="520" r="3.5"/>
+    </g>
+  </svg>
+  <svg class="rb-gyro" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+    <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" stroke-dasharray="10 6"/>
+    <circle cx="100" cy="100" r="64" stroke-dasharray="18 8"/>
+    <circle cx="100" cy="100" r="36" stroke-width="1.5"/>
+    <path d="M100 24 V44 M100 156 V176 M24 100 H44 M156 100 H176"/>
+  </svg>
+  <div class="rb-scan"></div>
+  <div class="rb-sparks"><i></i><i></i><i></i><i></i></div>
+  <div class="rb-grid-wrap"><div class="rb-grid"></div></div>
+</div>
 <div class="op-bg" aria-hidden="true">
   <!-- Twinkling Starfield & Sunset Horizon -->
   <svg class="op-sky-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
@@ -699,17 +870,17 @@
   </div>
 </div>
 
-<!-- One Piece 3D Log Pose Loading Screen -->
+<!-- 3D Animated Loading Screen (adapts to One Piece & Robotic 3D) -->
 <div id="op-loader" role="status" aria-live="polite" aria-label="Memuat aplikasi Merlin Paylater">
   <div class="logpose-stage" aria-hidden="true">
     <div class="lp-ring"></div>
     <div class="lp-ring r2"></div>
-    <div class="lp-hero"><img id="op-hero-img" src="./hero-3d.webp" alt=""></div>
+    <div class="lp-hero"><img id="op-hero-img" src="./robot-3d.webp" alt=""></div>
   </div>
-  <p class="op-load-title">Grand Line Vault</p>
-  <p class="op-load-sub" id="op-load-sub">Mengkalibrasi Log Pose…</p>
+  <p class="op-load-title" id="op-load-title">MECHA OS // 3D CORE</p>
+  <p class="op-load-sub" id="op-load-sub">Inisialisasi Core Mecha 3D…</p>
   <div class="op-load-bar" aria-hidden="true"><i></i></div>
-  <div class="op-waves" aria-hidden="true" style="height:6.5rem;opacity:.45">
+  <div class="op-waves loader-op-waves" aria-hidden="true" style="height:6.5rem;opacity:.45">
     <svg class="op-wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,64 C150,110 350,10 600,64 C850,118 1050,18 1200,64 L1200,120 L0,120 Z" fill="#38bdf8"/></svg>
     <svg class="op-wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,76 C200,20 400,115 600,70 C800,25 1000,110 1200,72 L1200,120 L0,120 Z" fill="#fbbf24"/></svg>
   </div>
@@ -720,8 +891,8 @@
 <header class="header">
   <div class="topbar">
     <div class="brand">
-      <div class="logo" aria-hidden="true"><svg class="i" id="brand-ico"><use href="#i-strawhat"/></svg></div>
-      <div><h1>Merlin Paylater</h1><p id="brand-sub">Grand Line Bounty Tracker</p></div>
+      <div class="logo" aria-hidden="true"><svg class="i" id="brand-ico"><use href="#i-robot"/></svg></div>
+      <div><h1>Merlin Paylater</h1><p id="brand-sub">Mecha OS • 3D Robotic Vault</p></div>
     </div>
     <div class="top-actions">
       <button type="button" class="icon-btn" id="btn-privacy" aria-pressed="false" aria-label="Sembunyikan saldo" title="Mode Privasi (Sembunyikan Saldo)">
@@ -739,6 +910,7 @@
   <div class="saldo-stage">
   <section class="saldo glass" id="saldo-card" aria-label="Ringkasan saldo">
     <div class="op-ribbon" aria-hidden="true"><span>WANTED • MERLIN VAULT</span><span>฿ BERRY LOG</span></div>
+    <div class="rb-ribbon" aria-hidden="true"><span>MECHA VAULT // 3D CORE</span><span>SYS ONLINE ●</span></div>
     <div class="saldo-top">
       <p class="lbl">Sisa Saldo (Kredit − Debit)</p>
       <span class="pill num priv" id="saldo-compact">Rp 0</span>
@@ -930,8 +1102,8 @@
       <div class="field">
         <label id="lbl-mode">Gaya Tampilan</label>
         <div class="seg small" id="theme-modes" role="group" aria-labelledby="lbl-mode" style="margin-bottom:0">
-          <button type="button" data-mode="onepiece" aria-pressed="true">One Piece</button>
-          <button type="button" data-mode="aurora" aria-pressed="false">Aurora</button>
+          <button type="button" data-mode="robotic" aria-pressed="true">Robot 3D</button>
+          <button type="button" data-mode="onepiece" aria-pressed="false">One Piece</button>
           <button type="button" data-mode="light" aria-pressed="false">Terang</button>
           <button type="button" data-mode="cyber" aria-pressed="false">Cyber</button>
         </div>
@@ -992,6 +1164,15 @@
     </g>
     <ellipse cx="24" cy="26" rx="5" ry="2.8" fill="#fff" opacity=".35" transform="rotate(-25 24 26)"/>
   </svg>
+  <svg class="rb-ico" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="rc-core" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="45%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>
+    </defs>
+    <circle cx="32" cy="32" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="2.6"/>
+    <circle cx="32" cy="32" r="18" fill="none" stroke="#818cf8" stroke-width="2.4" stroke-dasharray="7 5" class="rb-radar-spin"/>
+    <circle cx="32" cy="32" r="11" fill="url(#rc-core)"/>
+    <path d="M32 25 V39 M25 32 H39" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
 </button>
 
 <!-- Bottom Navigation (4 items with 3D Colorful Animated One Piece Emblems) -->
@@ -1008,6 +1189,20 @@
       <path d="M15 39 C16 20 22 13 32 13 C42 13 48 20 49 39 Z" fill="url(#sh-dome)" stroke="#78350f" stroke-width="1.4"/>
       <path d="M15.4 33.5 Q32 39.5 48.6 33.5 L49 39.5 Q32 45.5 15 39.5 Z" fill="url(#sh-rib)"/>
       <ellipse cx="26" cy="22" rx="5" ry="2.2" fill="#fff" opacity=".4" transform="rotate(-18 26 22)"/>
+    </svg>
+    <svg class="rb-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rh-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+      </defs>
+      <line x1="32" y1="8" x2="32" y2="16" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="8" r="3" fill="#22d3ee"/>
+      <rect x="12" y="16" width="40" height="32" rx="10" fill="url(#rh-metal)" stroke="#38bdf8" stroke-width="1.8"/>
+      <rect x="17" y="24" width="30" height="14" rx="5" fill="#0f172a"/>
+      <g class="rb-visor-scan">
+        <rect x="22" y="28" width="8" height="6" rx="3" fill="#22d3ee"/>
+        <rect x="34" y="28" width="8" height="6" rx="3" fill="#22d3ee"/>
+      </g>
+      <rect x="24" y="42" width="16" height="3" rx="1.5" fill="#38bdf8" opacity=".7"/>
     </svg>
     <span>Beranda</span>
   </button>
@@ -1029,6 +1224,17 @@
       </g>
       <ellipse cx="26" cy="22" rx="5.5" ry="2.6" fill="#fff" opacity=".55" transform="rotate(-28 26 22)"/>
     </svg>
+    <svg class="rb-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <circle cx="32" cy="32" r="14" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity=".5"/>
+      <circle cx="32" cy="32" r="6" fill="#22d3ee" opacity=".35"/>
+      <g class="rb-radar-spin">
+        <path d="M32 32 L32 10 A22 22 0 0 1 52 24 Z" fill="#22d3ee" opacity=".35"/>
+        <line x1="32" y1="32" x2="32" y2="10" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <circle cx="42" cy="24" r="2.6" fill="#34d399"/><circle cx="22" cy="39" r="2.2" fill="#fbbf24"/>
+      <circle cx="32" cy="32" r="3" fill="#fff"/>
+    </svg>
     <span>Analitik</span>
   </button>
 
@@ -1047,6 +1253,20 @@
       <line x1="20" y1="40" x2="44" y2="40" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
       <line x1="23" y1="45" x2="36" y2="45" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
       <circle cx="44" cy="45" r="5.5" fill="url(#wt-seal)" stroke="#fde68a" stroke-width="1.4"/>
+    </svg>
+    <svg class="rb-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rc-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#312e81"/></linearGradient>
+      </defs>
+      <g stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round">
+        <line x1="22" y1="9" x2="22" y2="16"/><line x1="32" y1="9" x2="32" y2="16"/><line x1="42" y1="9" x2="42" y2="16"/>
+        <line x1="22" y1="48" x2="22" y2="55"/><line x1="32" y1="48" x2="32" y2="55"/><line x1="42" y1="48" x2="42" y2="55"/>
+        <line x1="9" y1="22" x2="16" y2="22"/><line x1="9" y1="32" x2="16" y2="32"/><line x1="9" y1="42" x2="16" y2="42"/>
+        <line x1="48" y1="22" x2="55" y2="22"/><line x1="48" y1="32" x2="55" y2="32"/><line x1="48" y1="42" x2="55" y2="42"/>
+      </g>
+      <rect x="16" y="16" width="32" height="32" rx="6" fill="url(#rc-chip)" stroke="#bae6fd" stroke-width="1.8"/>
+      <rect x="23" y="23" width="18" height="18" rx="3" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="4" fill="#38bdf8" class="rb-sig-pulse"/>
     </svg>
     <span>Riwayat</span>
   </button>
@@ -1067,6 +1287,19 @@
         <line x1="23" y1="36" x2="23" y2="25" stroke="#2dd4bf" stroke-width="2.8" stroke-linecap="round"/>
         <circle cx="15" cy="22" r="3.6" fill="#fff" stroke="#0f172a" stroke-width="1.2"/><circle cx="15.6" cy="22" r="1.4" fill="#0f172a"/>
         <circle cx="23" cy="23" r="3.6" fill="#fff" stroke="#0f172a" stroke-width="1.2"/><circle cx="23.6" cy="23" r="1.4" fill="#0f172a"/>
+      </g>
+    </svg>
+    <svg class="rb-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rd-dish" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+      </defs>
+      <path d="M16 44 C16 26 28 18 42 22 L28 46 Z" fill="url(#rd-dish)" stroke="#38bdf8" stroke-width="1.6"/>
+      <rect x="14" y="46" width="24" height="6" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
+      <line x1="34" y1="31" x2="43" y2="22" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="44" cy="21" r="3" fill="#38bdf8"/>
+      <g fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" class="rb-sig-pulse">
+        <path d="M48 16 A8 8 0 0 1 51 24"/>
+        <path d="M52 12 A14 14 0 0 1 56 26"/>
       </g>
     </svg>
     <span>Laporan</span>
@@ -1140,7 +1373,7 @@
   var NOMOR_WA = "6287824196748";
   var CACHE_KEY = "merlin_tx_v1";
   var CFG_KEY = "merlin_cfg_v1";
-  var THEME_KEY = "merlin_theme_v2";
+  var THEME_KEY = "merlin_theme_v3";
   var PRIV_KEY = "merlin_privacy_v1";
   var PIN_KEY = "merlin_pin_v1";
   var KETERANGAN = ['Biaya Bensin (BBM)','Salary','Belanja Bulanan','Makan / Jajan','Tagihan Listrik / Wifi'];
@@ -1161,7 +1394,7 @@
   var tipe = 'DEBIT', filter = 'ALL', catFilter = 'ALL', activeTab = 'home';
   var data = [], editId = null, busy = false, pinEnabled = false, savedPin = '';
   var cfg = { limit: 0, dueDay: 0 };
-  var theme = { mode: 'onepiece', accent: 'blue' };
+  var theme = { mode: 'robotic', accent: 'blue' };
   var $ = function(id){ return document.getElementById(id); };
   function ic(n){ return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; }
 
@@ -1190,17 +1423,25 @@
     return CATS[5];
   }
 
+  var LOADER_IMGS = {
+    robotic: './robot-3d.webp',
+    onepiece: './hero-3d.webp'
+  };
+
   // ---- Theme Management ----
   function applyTheme(mode, accent, save){
+    if(mode === 'aurora') mode = 'robotic';
     if(mode) theme.mode = mode;
     if(accent) theme.accent = accent;
     document.documentElement.setAttribute('data-mode', theme.mode);
     document.documentElement.setAttribute('data-accent', theme.accent);
-    var mc = theme.mode === 'light' ? '#eef2ff' : (theme.mode === 'cyber' ? '#06050e' : (theme.mode === 'onepiece' ? '#071324' : '#070b1f'));
+    var mc = theme.mode === 'light' ? '#eef2ff' : (theme.mode === 'cyber' ? '#06050e' : (theme.mode === 'onepiece' ? '#071324' : '#040a18'));
     $('meta-theme').setAttribute('content', mc);
-    var isOp = theme.mode === 'onepiece';
-    var bi = $('brand-ico'); if(bi) bi.firstElementChild.setAttribute('href', isOp ? '#i-strawhat' : '#i-wallet');
-    var bs = $('brand-sub'); if(bs) bs.textContent = isOp ? 'Grand Line Bounty Tracker' : 'Smart Financial Tracker';
+    var isOp = theme.mode === 'onepiece', isRb = theme.mode === 'robotic';
+    var bi = $('brand-ico'); if(bi) bi.firstElementChild.setAttribute('href', isOp ? '#i-strawhat' : (isRb ? '#i-robot' : '#i-wallet'));
+    var bs = $('brand-sub'); if(bs) bs.textContent = isOp ? 'Grand Line Bounty Tracker' : (isRb ? 'Mecha OS • 3D Robotic Vault' : 'Smart Financial Tracker');
+    var hi = $('op-hero-img'); if(hi) hi.src = isOp ? LOADER_IMGS.onepiece : LOADER_IMGS.robotic;
+    var lt = $('op-load-title'); if(lt) lt.textContent = isOp ? 'Grand Line Vault' : 'MECHA OS // 3D CORE';
     Array.prototype.forEach.call($('theme-modes').children, function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === theme.mode);
     });
@@ -1210,19 +1451,21 @@
     if(save !== false){ try{ localStorage.setItem(THEME_KEY, JSON.stringify(theme)); }catch(e){} }
   }
 
-  // ---- One Piece Log Pose Loader & 3D Card Tilt ----
+  // ---- 3D Animated Loader (Robotic & One Piece) & 3D Card Tilt ----
   var opLoadMsgs = ['Mengkalibrasi Log Pose…', 'Berlayar menuju Grand Line…', 'Menghitung Bounty Berry…'];
+  var rbLoadMsgs = ['Inisialisasi Core Mecha 3D…', 'Kalibrasi Sensor Neural…', 'Sinkronisasi Data Vault…'];
   var opLoadTimer = null, opLoadStart = Date.now();
   function showOpLoader(){
     var el = $('op-loader'); if(!el) return;
     opLoadStart = Date.now();
     el.classList.remove('done');
+    var msgs = theme.mode === 'onepiece' ? opLoadMsgs : rbLoadMsgs;
     var step = 0;
-    $('op-load-sub').textContent = opLoadMsgs[0];
+    $('op-load-sub').textContent = msgs[0];
     clearInterval(opLoadTimer);
     opLoadTimer = setInterval(function(){
-      step = (step + 1) % opLoadMsgs.length;
-      $('op-load-sub').textContent = opLoadMsgs[step];
+      step = (step + 1) % msgs.length;
+      $('op-load-sub').textContent = msgs[step];
     }, 900);
   }
   function hideOpLoader(){
@@ -1874,14 +2117,14 @@
   // ---- Init ----
   function init(){
     // Load saved theme & config
-    showOpLoader();
-    setTimeout(hideOpLoader, 4500);
-    bind3DTilt();
     try{
       var st = JSON.parse(localStorage.getItem(THEME_KEY)||'null');
       if(st) applyTheme(st.mode, st.accent, false);
-      else applyTheme('onepiece', 'blue', false);
-    }catch(e){ applyTheme('onepiece','blue',false); }
+      else applyTheme('robotic', 'blue', false);
+    }catch(e){ applyTheme('robotic','blue',false); }
+    showOpLoader();
+    setTimeout(hideOpLoader, 4500);
+    bind3DTilt();
     try{
       var sc = JSON.parse(localStorage.getItem(CFG_KEY)||'null');
       if(sc){ cfg.limit = Number(sc.limit)||0; cfg.dueDay = Number(sc.dueDay)||0; }
@@ -1929,9 +2172,9 @@
 
     // Quick theme cycle button in header + full selectors in Pengaturan
     $('btn-quick-theme').onclick = function(){
-      var order = ['onepiece','aurora','light','cyber'];
+      var order = ['robotic','onepiece','light','cyber'];
       var next = order[(order.indexOf(theme.mode) + 1) % order.length];
-      var names = { onepiece:'Tema One Piece 3D', aurora:'Tema Aurora Gelap', light:'Mode Terang', cyber:'Tema Neon Cyberpunk' };
+      var names = { robotic:'Tema Animasi 3D Robotic', onepiece:'Tema One Piece 3D', light:'Mode Terang', cyber:'Tema Neon Cyberpunk' };
       applyTheme(next, null, true);
       toast(names[next]);
     };
