@@ -1,5 +1,5 @@
-var CACHE = 'merlin-pwa-v1';
-var ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+var CACHE = 'merlin-pwa-v2';
+var ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './hero-3d.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
