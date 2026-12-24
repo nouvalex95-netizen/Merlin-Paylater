@@ -1,5 +1,41 @@
 var SHEET_NAME = "Paylater";
+var ARCHIVE_SHEET_NAME = "Arsip";
 var NUM_COLS = 6;
+
+function hashPin_(pin) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'merlin_v1:' + String(pin || ''));
+  return bytes.map(function (b) {
+    var v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? '0' + v : v;
+  }).join('');
+}
+
+function hasPin_() {
+  return !!PropertiesService.getScriptProperties().getProperty('MERLIN_PIN_HASH');
+}
+
+function verifyPin_(pin) {
+  var stored = PropertiesService.getScriptProperties().getProperty('MERLIN_PIN_HASH');
+  if (!stored) return true;
+  if (!pin) return false;
+  return hashPin_(pin) === stored;
+}
+
+function setPin(oldPin, newPin) {
+  if (hasPin_() && !verifyPin_(oldPin)) {
+    throw new Error("PIN lama salah.");
+  }
+  var cleanNew = String(newPin || '').trim();
+  if (!cleanNew) {
+    PropertiesService.getScriptProperties().deleteProperty('MERLIN_PIN_HASH');
+    return { pinEnabled: false };
+  }
+  if (!/^\d{4,6}$/.test(cleanNew)) {
+    throw new Error("PIN harus 4 sampai 6 angka.");
+  }
+  PropertiesService.getScriptProperties().setProperty('MERLIN_PIN_HASH', hashPin_(cleanNew));
+  return { pinEnabled: true };
+}
 
 function jsonOut_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
@@ -10,10 +46,15 @@ function doGet(e) {
   var action = e && e.parameter && e.parameter.action ? String(e.parameter.action) : '';
   if (action === 'init' || action === 'getTransactions') {
     try {
+      var pin = e && e.parameter && e.parameter.pin ? String(e.parameter.pin) : '';
+      if (!verifyPin_(pin)) {
+        return jsonOut_({ ok: false, authRequired: true, pinEnabled: true, error: 'PIN diperlukan atau salah.' });
+      }
       return jsonOut_({
         ok: true,
         data: getTransactions(),
-        config: getAppConfig()
+        config: getAppConfig(),
+        pinEnabled: hasPin_()
       });
     } catch (err) {
       return jsonOut_({ ok: false, error: err && err.message ? err.message : 'Gagal memuat data.' });
@@ -29,6 +70,13 @@ function doPost(e) {
   try {
     var body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
     var action = body.action || '';
+    if (action === 'setPin') {
+      var resPin = setPin(body.oldPin || body.pin || '', body.newPin || '');
+      return jsonOut_({ ok: true, pinEnabled: resPin.pinEnabled });
+    }
+    if (!verifyPin_(body.pin || '')) {
+      return jsonOut_({ ok: false, authRequired: true, pinEnabled: true, error: 'PIN salah atau sesi terkunci.' });
+    }
     if (action === 'simpan') {
       var res = simpanTransaksi(body.data);
       return jsonOut_({ ok: true, status: res.status, data: res.data });
@@ -43,7 +91,7 @@ function doPost(e) {
     }
     if (action === 'clear') {
       var resClr = clearSemuaTransaksi();
-      return jsonOut_({ ok: true, status: resClr.status, data: resClr.data });
+      return jsonOut_({ ok: true, status: resClr.status, archived: resClr.archived, data: resClr.data });
     }
     if (action === 'saveConfig') {
       var cfg = saveAppConfig(body.config);
@@ -170,14 +218,50 @@ function hapusTransaksiSatu(id) {
   });
 }
 
+function getArchiveSheet_() {
+  var ss = getSpreadsheet_();
+  var sheet = ss.getSheetByName(ARCHIVE_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(ARCHIVE_SHEET_NAME);
+    sheet.appendRow(["ID", "Tanggal", "Keterangan", "Tipe", "Nominal", "Waktu Buat", "Diarsipkan Pada"]);
+    sheet.getRange(1, 1, 1, NUM_COLS + 1).setFontWeight("bold").setBackground("#1e293b").setFontColor("#ffffff");
+    sheet.setFrozenRows(1);
+    sheet.getRange("B:B").setNumberFormat("@");
+  }
+  return sheet;
+}
+
 function clearSemuaTransaksi() {
   return withLock_(function () {
     var sheet = getSheet();
     var lastRow = sheet.getLastRow();
+    var archivedCount = 0;
     if (lastRow > 1) {
+      var values = sheet.getRange(2, 1, lastRow - 1, NUM_COLS).getValues();
+      var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
+      var toArchive = [];
+      for (var i = 0; i < values.length; i++) {
+        if (!values[i][0]) continue;
+        toArchive.push([
+          String(values[i][0]),
+          formatDate_(values[i][1]),
+          values[i][2] ? String(values[i][2]) : '',
+          values[i][3] ? String(values[i][3]) : '',
+          Number(values[i][4]) || 0,
+          values[i][5] ? String(values[i][5]) : '',
+          stamp
+        ]);
+      }
+      if (toArchive.length > 0) {
+        var arc = getArchiveSheet_();
+        var startRow = arc.getLastRow() + 1;
+        arc.getRange(startRow, 2, toArchive.length, 1).setNumberFormat("@");
+        arc.getRange(startRow, 1, toArchive.length, NUM_COLS + 1).setValues(toArchive);
+        archivedCount = toArchive.length;
+      }
       sheet.getRange(2, 1, lastRow - 1, NUM_COLS).clearContent();
     }
-    return { status: "cleared", data: [] };
+    return { status: "cleared", archived: archivedCount, data: [] };
   });
 }
 
@@ -204,9 +288,11 @@ function editTransaksi(id, data) {
 function getAppConfig() {
   try {
     var raw = PropertiesService.getScriptProperties().getProperty('MERLIN_CONFIG');
-    return raw ? JSON.parse(raw) : {};
+    var parsed = raw ? JSON.parse(raw) : {};
+    parsed.pinEnabled = hasPin_();
+    return parsed;
   } catch (e) {
-    return {};
+    return { pinEnabled: hasPin_() };
   }
 }
 

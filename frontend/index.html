@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Merlin Paylater's</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Smart Financial & Paylater Tracker">
+<meta name="description" content="Smart Financial &amp; Paylater Tracker">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Merlin">
@@ -17,6 +17,7 @@
     var _t=JSON.parse(localStorage.getItem('merlin_theme_v1')||'{}');
     if(_t.mode) document.documentElement.setAttribute('data-mode',_t.mode);
     if(_t.accent) document.documentElement.setAttribute('data-accent',_t.accent);
+    if(localStorage.getItem('merlin_privacy_v1')==='1') document.documentElement.setAttribute('data-privacy','1');
   }catch(e){}
 </script>
 <style>
@@ -383,6 +384,22 @@
   #modal p{font-size:.92rem;color:var(--muted);margin-bottom:var(--s4)}
   #modal .btns{margin:0}
 
+  /* ===== Privacy Mode & PIN Gate ===== */
+  html[data-privacy="1"] .priv{filter:blur(9px);user-select:none;transition:filter var(--t-fast)}
+  .priv{transition:filter var(--t-fast)}
+  #pin-gate{
+    position:fixed;inset:0;z-index:90;background:var(--bg);
+    display:none;align-items:center;justify-content:center;padding:var(--s5);
+  }
+  #pin-gate.show{display:flex}
+  .pin-box{width:100%;max-width:21rem;border-radius:var(--r-lg);padding:var(--s6) var(--s5);text-align:center}
+  .pin-ico{
+    width:3.5rem;height:3.5rem;margin:0 auto var(--s4);border-radius:50%;
+    background:linear-gradient(135deg,var(--acc-1),var(--acc-2));color:#fff;font-size:1.5rem;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px var(--acc-glow);
+  }
+  .pin-input{text-align:center;font-size:1.5rem;letter-spacing:.45em;font-weight:800;margin-bottom:var(--s3)}
+
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -415,6 +432,9 @@
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
   <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 </svg>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -428,6 +448,9 @@
       <div><h1>Merlin Paylater</h1><p>Smart Financial Tracker</p></div>
     </div>
     <div class="top-actions">
+      <button type="button" class="icon-btn" id="btn-privacy" aria-pressed="false" aria-label="Sembunyikan saldo" title="Mode Privasi (Sembunyikan Saldo)">
+        <svg class="i" aria-hidden="true" id="ico-privacy"><use href="#i-eye"/></svg>
+      </button>
       <button type="button" class="icon-btn" id="btn-quick-theme" aria-label="Ganti mode tampilan" title="Ganti mode tampilan">
         <svg class="i" aria-hidden="true"><use href="#i-palette"/></svg>
       </button>
@@ -439,18 +462,18 @@
 
   <section class="saldo glass" aria-label="Ringkasan saldo">
     <div class="saldo-top">
-      <p class="lbl">Sisa Saldo (Kredit âˆ’ Debit)</p>
-      <span class="pill num" id="saldo-compact">Rp 0</span>
+      <p class="lbl">Sisa Saldo (Kredit − Debit)</p>
+      <span class="pill num priv" id="saldo-compact">Rp 0</span>
     </div>
     <div class="saldo-num-wrap">
-      <p id="total-saldo" class="num" aria-live="polite">Rp 0</p>
+      <p id="total-saldo" class="num priv" aria-live="polite">Rp 0</p>
     </div>
 
     <!-- Mini-sparkline 30 hari -->
     <div class="spark-box" aria-label="Tren saldo 30 hari terakhir">
       <div class="spark-head">
         <span>Tren Saldo 30 Hari</span>
-        <strong class="num" id="spark-delta">Stabil</strong>
+        <strong class="num priv" id="spark-delta">Stabil</strong>
       </div>
       <svg class="spark-svg" id="spark-svg" viewBox="0 0 240 42" preserveAspectRatio="none" role="img" aria-label="Grafik garis tren saldo 30 hari"></svg>
     </div>
@@ -466,7 +489,7 @@
       <div class="limit-box" id="limit-box" hidden>
         <div class="limit-head">
           <span id="limit-label">Terpakai 0% dari limit</span>
-          <span class="num" id="limit-angka">Rp 0 / Rp 0</span>
+          <span class="num priv" id="limit-angka">Rp 0 / Rp 0</span>
         </div>
         <div class="track" id="limit-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Pemakaian limit paylater"><i id="limit-bar"></i></div>
       </div>
@@ -475,13 +498,13 @@
     <div class="row">
       <div>
         <p class="lbl">Total Kredit</p>
-        <p id="total-kredit" class="v kredit num">Rp 0</p>
-        <p id="sub-kredit" class="sub num">0 transaksi</p>
+        <p id="total-kredit" class="v kredit num priv">Rp 0</p>
+        <p id="sub-kredit" class="sub num priv">0 transaksi</p>
       </div>
       <div style="text-align:right">
         <p class="lbl">Total Debit</p>
-        <p id="total-debit" class="v debit num">Rp 0</p>
-        <p id="sub-debit" class="sub num">0 transaksi</p>
+        <p id="total-debit" class="v debit num priv">Rp 0</p>
+        <p id="sub-debit" class="sub num priv">0 transaksi</p>
       </div>
     </div>
   </section>
@@ -505,7 +528,7 @@
         </div>
         <div class="field">
           <label for="keterangan">Keterangan / Catatan</label>
-          <input type="text" id="keterangan" maxlength="200" placeholder="Contoh: Bensin, Belanja, Kopiâ€¦" aria-describedby="err-keterangan">
+          <input type="text" id="keterangan" maxlength="200" placeholder="Contoh: Bensin, Belanja, Kopi…" aria-describedby="err-keterangan">
           <p class="err" id="err-keterangan" role="alert"></p>
           <div class="chips" id="chips-ket" aria-label="Keterangan cepat"></div>
         </div>
@@ -547,17 +570,17 @@
           </svg>
           <div class="donut-center">
             <small>Selisih</small>
-            <b class="num" id="donut-mid">Rp 0</b>
+            <b class="num priv" id="donut-mid">Rp 0</b>
           </div>
         </div>
         <div class="legend">
           <div class="leg-item">
             <span><i class="leg-dot k" aria-hidden="true"></i>+ Kredit (<b class="num" id="pct-k">0%</b>)</span>
-            <strong class="num kredit" id="leg-k">Rp 0</strong>
+            <strong class="num kredit priv" id="leg-k">Rp 0</strong>
           </div>
           <div class="leg-item">
-            <span><i class="leg-dot d" aria-hidden="true"></i>âˆ’ Debit (<b class="num" id="pct-d">0%</b>)</span>
-            <strong class="num debit" id="leg-d">Rp 0</strong>
+            <span><i class="leg-dot d" aria-hidden="true"></i>− Debit (<b class="num" id="pct-d">0%</b>)</span>
+            <strong class="num debit priv" id="leg-d">Rp 0</strong>
           </div>
         </div>
       </div>
@@ -585,7 +608,7 @@
       <div class="field search">
         <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
         <label for="cari" class="sr">Cari keterangan</label>
-        <input type="search" id="cari" placeholder="Cari keterangan atau tanggalâ€¦">
+        <input type="search" id="cari" placeholder="Cari keterangan atau tanggal…">
       </div>
       <p class="swipe-hint"><svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg> Geser kanan untuk edit, geser kiri untuk hapus.</p>
 
@@ -615,7 +638,7 @@
           <p class="hint">Menampilkan bar persentase pemakaian Debit terhadap limit.</p>
         </div>
         <div class="field">
-          <label for="cfg-due">Tanggal Jatuh Tempo Bulanan (1â€“31)</label>
+          <label for="cfg-due">Tanggal Jatuh Tempo Bulanan (1–31)</label>
           <input type="number" id="cfg-due" class="num" min="0" max="31" inputmode="numeric" placeholder="Contoh: 25 (0 = nonaktif)">
           <p class="hint">Menghitung mundur hari menuju tanggal tagihan berikutnya.</p>
         </div>
@@ -644,8 +667,30 @@
       </div>
     </section>
 
+    <section class="card glass" aria-labelledby="pin-title">
+      <h2 id="pin-title" class="sec-title">
+        <span><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg> Keamanan PIN</span>
+        <span class="pill" id="pin-status">Belum Aktif</span>
+      </h2>
+      <form id="form-pin" autocomplete="off">
+        <div class="field" id="wrap-old-pin" hidden>
+          <label for="cfg-old-pin">PIN Lama</label>
+          <input type="password" id="cfg-old-pin" class="num" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN saat ini">
+        </div>
+        <div class="field">
+          <label for="cfg-new-pin">PIN Baru (4–6 angka)</label>
+          <input type="password" id="cfg-new-pin" class="num" inputmode="numeric" maxlength="6" placeholder="Contoh: 123456">
+          <p class="hint" id="pin-hint">Melindungi akses API dan data di Google Sheets dengan PIN.</p>
+        </div>
+        <div class="btns" style="margin:0">
+          <button type="submit" class="btn" id="btn-save-pin"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>Aktifkan PIN</span></button>
+          <button type="button" class="btn ghost" id="btn-lock-now" hidden>Kunci</button>
+        </div>
+      </form>
+    </section>
+
     <section class="card glass" aria-label="Manajemen riwayat">
-      <button type="button" class="btn ghost warn" id="btn-clear"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg> Hapus Semua Riwayat</button>
+      <button type="button" class="btn ghost warn" id="btn-clear"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg> Arsipkan &amp; Bersihkan Riwayat</button>
     </section>
   </div>
 </main>
@@ -662,6 +707,19 @@
   <button type="button" data-nav="history"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg><span>Riwayat</span></button>
   <button type="button" data-nav="more"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Laporan</span></button>
 </nav>
+
+<!-- PIN Lock Gate -->
+<div id="pin-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="pin-box glass" id="form-unlock" autocomplete="off">
+    <div class="pin-ico" aria-hidden="true"><svg class="i"><use href="#i-lock"/></svg></div>
+    <h2 id="gate-title" style="margin-bottom:.35rem">Merlin Paylater Terkunci</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:1.1rem">Masukkan PIN 4–6 angka untuk membuka data Anda.</p>
+    <label for="gate-pin" class="sr">PIN Akses</label>
+    <input type="password" id="gate-pin" class="pin-input num" inputmode="numeric" maxlength="6" placeholder="••••" required>
+    <p class="err" id="pin-err" role="alert" style="margin-bottom:.75rem"></p>
+    <button type="submit" class="btn" id="btn-unlock"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>Buka Aplikasi</span></button>
+  </form>
+</div>
 
 <!-- Confirmation Modal -->
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-text"><div class="box glass">
@@ -680,38 +738,46 @@
 (function(){
   var API_URL = "https://script.google.com/macros/s/AKfycbwcT7xXLR53s_mU4p1PBjw6oVu8u8h1LuhrOWKogHyjvv6hba7wmkotgJ237TgZ0RXo/exec";
 
+  function handleAuthResp(j) {
+    if (j && j.authRequired) {
+      pinEnabled = true; renderPinUI();
+      var ub = $('btn-unlock'); if (ub) ub.disabled = false;
+      setLoading(false);
+      showPinGate(savedPin ? 'PIN salah. Coba lagi.' : '');
+      var err = new Error(j.error || 'PIN diperlukan.');
+      err.authRequired = true;
+      throw err;
+    }
+    if (!j || j.ok === false) throw new Error((j && j.error) || 'Gagal memproses permintaan.');
+    return j;
+  }
+
   function apiGet(action) {
-    return fetch(API_URL + '?action=' + encodeURIComponent(action) + '&_t=' + Date.now(), {
-      method: 'GET',
-      redirect: 'follow'
-    }).then(function(r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function(j) {
-      if (!j || j.ok === false) throw new Error((j && j.error) || 'Gagal memuat data.');
-      return j;
-    });
+    var qs = '?action=' + encodeURIComponent(action) + '&_t=' + Date.now();
+    if (savedPin) qs += '&pin=' + encodeURIComponent(savedPin);
+    return fetch(API_URL + qs, { method: 'GET', redirect: 'follow' })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(handleAuthResp);
   }
 
   function apiPost(payload) {
+    var body = Object.assign({ pin: savedPin }, payload);
     return fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(body),
       redirect: 'follow'
-    }).then(function(r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function(j) {
-      if (!j || j.ok === false) throw new Error((j && j.error) || 'Gagal memproses permintaan.');
-      return j;
-    });
+    })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(handleAuthResp);
   }
 
   var NOMOR_WA = "6287824196748";
   var CACHE_KEY = "merlin_tx_v1";
   var CFG_KEY = "merlin_cfg_v1";
   var THEME_KEY = "merlin_theme_v1";
+  var PRIV_KEY = "merlin_privacy_v1";
+  var PIN_KEY = "merlin_pin_v1";
   var KETERANGAN = ['Biaya Bensin (BBM)','Salary','Belanja Bulanan','Makan / Jajan','Tagihan Listrik / Wifi'];
   var NOMINAL = [97000,147000,217000,297000,307000];
   var BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
@@ -728,7 +794,7 @@
   ];
 
   var tipe = 'DEBIT', filter = 'ALL', catFilter = 'ALL', activeTab = 'home';
-  var data = [], editId = null, busy = false;
+  var data = [], editId = null, busy = false, pinEnabled = false, savedPin = '';
   var cfg = { limit: 0, dueDay: 0 };
   var theme = { mode: 'aurora', accent: 'blue' };
   var $ = function(id){ return document.getElementById(id); };
@@ -774,6 +840,41 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-acc') === theme.accent);
     });
     if(save !== false){ try{ localStorage.setItem(THEME_KEY, JSON.stringify(theme)); }catch(e){} }
+  }
+
+  // ---- Privacy Mode & PIN Gate ----
+  function applyPrivacy(on, save){
+    if(on) document.documentElement.setAttribute('data-privacy','1');
+    else document.documentElement.removeAttribute('data-privacy');
+    var b = $('btn-privacy');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'Tampilkan saldo' : 'Sembunyikan saldo');
+    $('ico-privacy').firstElementChild.setAttribute('href', on ? '#i-eye-off' : '#i-eye');
+    if(save !== false){ try{ localStorage.setItem(PRIV_KEY, on ? '1' : '0'); }catch(e){} }
+  }
+
+  function renderPinUI(){
+    var st = $('pin-status');
+    st.textContent = pinEnabled ? 'Aktif' : 'Belum Aktif';
+    st.className = 'pill' + (pinEnabled ? ' kredit' : '');
+    $('wrap-old-pin').hidden = !pinEnabled;
+    $('btn-lock-now').hidden = !pinEnabled;
+    $('cfg-new-pin').placeholder = pinEnabled ? 'Kosongkan untuk menonaktifkan' : 'Contoh: 123456';
+    $('pin-hint').textContent = pinEnabled
+      ? 'Isi PIN baru untuk mengganti, atau kosongkan untuk menonaktifkan PIN.'
+      : 'Melindungi akses API dan data di Google Sheets dengan PIN 4–6 angka.';
+    $('btn-save-pin').lastElementChild.textContent = pinEnabled ? 'Simpan PIN' : 'Aktifkan PIN';
+  }
+
+  function showPinGate(msg){
+    $('pin-gate').classList.add('show');
+    var er = $('pin-err'); er.textContent = msg || ''; er.classList.toggle('show', !!msg);
+    $('gate-pin').value = '';
+    setTimeout(function(){ $('gate-pin').focus(); }, 60);
+  }
+  function hidePinGate(){
+    $('pin-gate').classList.remove('show');
+    $('pin-err').classList.remove('show');
   }
 
   // ---- Meaningful Save Celebration ----
@@ -910,7 +1011,7 @@
       var statusTxt = pct >= 85 ? ' (Mendekati batas!)' : (pct >= 60 ? ' (Waspada)' : '');
       $('limit-label').textContent = 'Terpakai ' + pct + '% dari limit' + statusTxt;
       $('limit-angka').textContent = rpSingkat(totalDebit) + ' / ' + rpSingkat(cfg.limit);
-      $('limit-angka').title = 'Terpakai Rp ' + rp(totalDebit) + ' dari Rp ' + rp(cfg.limit) + ' â€¢ Sisa limit: Rp ' + rp(sisaLim);
+      $('limit-angka').title = 'Terpakai Rp ' + rp(totalDebit) + ' dari Rp ' + rp(cfg.limit) + ' • Sisa limit: Rp ' + rp(sisaLim);
       $('limit-bar').style.width = barPct + '%';
       var tr = $('limit-track');
       tr.setAttribute('aria-valuenow', barPct);
@@ -995,7 +1096,7 @@
       topBox.hidden = false;
       topBox.innerHTML = '<div class="cat-badge" style="background:'+top.cat.bg+';color:'+top.cat.color+'">'+ic(top.cat.icon)+'</div>'
         + '<div style="min-width:0;flex:1"><p class="lbl">Pengeluaran Terbesar Bulan Ini</p>'
-        + '<p style="font-weight:800;font-size:1rem">'+esc(top.cat.label)+' â€¢ <span class="debit num">Rp '+rp(top.sum)+'</span></p>'
+        + '<p style="font-weight:800;font-size:1rem">'+esc(top.cat.label)+' • <span class="debit num priv">Rp '+rp(top.sum)+'</span></p>'
         + '<p style="font-size:.78rem;color:var(--muted)">'+mpct+'% dari pengeluaran '+bulan(curYM)+' ('+top.n+' transaksi)</p></div>';
     } else {
       topBox.hidden = true;
@@ -1009,7 +1110,7 @@
         var p = Math.round((entry.sum / allTotalD) * 100);
         return '<div class="cat-row"><div class="cat-badge" style="background:'+entry.cat.bg+';color:'+entry.cat.color+'">'+ic(entry.cat.icon)+'</div>'
           + '<div class="cat-row-body"><div class="cat-row-top"><span>'+esc(entry.cat.label)+' <small style="color:var(--muted);font-weight:500">('+entry.n+')</small></span>'
-          + '<span class="num" title="Rp '+rp(entry.sum)+'">'+rpSingkat(entry.sum)+' <small style="color:var(--muted)">('+p+'%)</small></span></div>'
+          + '<span class="num priv" title="Rp '+rp(entry.sum)+'">'+rpSingkat(entry.sum)+' <small style="color:var(--muted)">('+p+'%)</small></span></div>'
           + '<div class="track"><i style="width:'+p+'%;background:'+entry.cat.color+'"></i></div></div></div>';
       }).join('');
     }
@@ -1021,7 +1122,7 @@
     var card = '<div class="item glass" data-id="'+esc(i.id)+'">'
       + '<div class="ico '+(d?'d':'k')+'" style="background:'+c.bg+';color:'+c.color+'" aria-hidden="true">'+ic(c.icon)+'</div>'
       + '<div class="info"><b>'+ket+'</b><small><span>'+esc(tglPanjang(i.tanggal))+'</span><span class="cat-tag">'+esc(c.label)+'</span></small></div>'
-      + '<div class="amt num '+(d?'debit':'kredit')+'" title="Rp '+rp(i.nominal)+'">'+(d?'- ':'+ ')+'Rp '+rp(i.nominal)+'<small>'+esc(i.tipe)+'</small></div>'
+      + '<div class="amt num priv '+(d?'debit':'kredit')+'" title="Rp '+rp(i.nominal)+'">'+(d?'- ':'+ ')+'Rp '+rp(i.nominal)+'<small>'+esc(i.tipe)+'</small></div>'
       + '<div class="act"><button type="button" data-a="edit" aria-label="Edit transaksi '+ket+'">'+ic('edit')+'</button>'
       + '<button type="button" data-a="del" aria-label="Hapus transaksi '+ket+'">'+ic('trash')+'</button></div></div>';
     if(!withSwipe) return card;
@@ -1078,7 +1179,7 @@
     var html=[];
     order.forEach(function(k){
       var g=groups[k], tot=0; g.forEach(function(i){ tot += i.tipe==='KREDIT' ? i.nominal : -i.nominal; });
-      html.push('<div class="grp"><span>'+esc(bulan(k))+' ('+g.length+')</span><span class="num '+(tot<0?'debit':'kredit')+'" title="Rp '+rp(tot)+'">'+(tot<0?'- ':'+ ')+rpSingkat(Math.abs(tot))+'</span></div>');
+      html.push('<div class="grp"><span>'+esc(bulan(k))+' ('+g.length+')</span><span class="num priv '+(tot<0?'debit':'kredit')+'" title="Rp '+rp(tot)+'">'+(tot<0?'- ':'+ ')+rpSingkat(Math.abs(tot))+'</span></div>');
       g.forEach(function(i){ html.push(itemHTML(i, true)); });
     });
     box.innerHTML = html.join('');
@@ -1131,13 +1232,20 @@
     if(!silent) setLoading(true);
     apiGet('init').then(function(res){
       setLoading(false);
+      var ub = $('btn-unlock'); if (ub) ub.disabled = false;
+      hidePinGate();
+      pinEnabled = !!(res.pinEnabled || (res.config && res.config.pinEnabled));
+      renderPinUI();
       if(res.config && (res.config.limit !== undefined || res.config.dueDay !== undefined)){
         cfg.limit = Number(res.config.limit)||0; cfg.dueDay = Number(res.config.dueDay)||0;
         try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){}
         populateConfigInputs();
       }
       applyData(res.data || []);
-    }).catch(fail);
+    }).catch(function(err){
+      if(err && err.authRequired) return;
+      fail(err);
+    });
   }
 
   function setTipe(t){
@@ -1165,7 +1273,7 @@
 
     var payload={ id:'TX-'+Date.now(), tanggal:tgl, keterangan:ket, tipe:tipe, nominal:nom, createdAt:new Date().toISOString() };
     var btn=$('btn-simpan'), wasEdit=!!editId;
-    busy=true; btn.disabled=true; btn.setAttribute('aria-busy','true'); setBtnSimpan('Menyimpanâ€¦','refresh'); btn.classList.add('spin');
+    busy=true; btn.disabled=true; btn.setAttribute('aria-busy','true'); setBtnSimpan('Menyimpan…','refresh'); btn.classList.add('spin');
     apiPost(wasEdit ? { action:'edit', id:editId, data:payload } : { action:'simpan', data:payload })
       .then(function(res){
         busy=false; btn.disabled=false; btn.removeAttribute('aria-busy'); btn.classList.remove('spin'); resetForm();
@@ -1173,7 +1281,9 @@
       })
       .catch(function(err){
         busy=false; btn.disabled=false; btn.removeAttribute('aria-busy'); btn.classList.remove('spin');
-        setBtnSimpan(wasEdit?'Perbarui Transaksi':'Simpan Transaksi'); toast((err&&err.message)||'Gagal menyimpan.',true);
+        setBtnSimpan(wasEdit?'Perbarui Transaksi':'Simpan Transaksi');
+        if(err && err.authRequired) return;
+        toast((err&&err.message)||'Gagal menyimpan.',true);
       });
   }
 
@@ -1189,10 +1299,10 @@
     function restoreOnServer(){
       apiPost({ action:'simpan', data:item })
         .then(function(res){ applyData(res.data); toast('Transaksi dikembalikan'); })
-        .catch(function(err){ toast((err&&err.message)||'Gagal mengembalikan.',true); });
+        .catch(function(err){ if(err && err.authRequired) return; toast((err&&err.message)||'Gagal mengembalikan.',true); });
     }
 
-    var shortName = item.keterangan.length > 20 ? item.keterangan.slice(0,20)+'â€¦' : item.keterangan;
+    var shortName = item.keterangan.length > 20 ? item.keterangan.slice(0,20)+'…' : item.keterangan;
     toast('"' + shortName + '" dihapus', false, 'Urungkan', function(){
       undone = true;
       var next = data.slice();
@@ -1209,7 +1319,7 @@
         else applyData(res.data);
       })
       .catch(function(err){
-        if(!undone){ applyData(backup); toast((err&&err.message)||'Gagal menghapus.',true); }
+        if(!undone){ applyData(backup); if(!(err && err.authRequired)) toast((err&&err.message)||'Gagal menghapus.',true); }
       });
   }
 
@@ -1229,21 +1339,21 @@
     var kre=asc.filter(function(i){return i.tipe==='KREDIT';});
     var td=deb.reduce(function(a,c){return a+c.nominal;},0), tk=kre.reduce(function(a,c){return a+c.nominal;},0);
     var tgl=asc.map(function(i){return i.tanggal;}).filter(Boolean).sort();
-    var p="ðŸ’³ *MERLIN PAYLATER*\nðŸ“… Laporan: "+tglPanjang(todayStr())+"\n";
-    if(tgl.length) p+="Periode: "+tglPanjang(tgl[0])+" â€“ "+tglPanjang(tgl[tgl.length-1])+"\n";
-    p+="\n*RINGKASAN*\nðŸŸ¢ Kredit : Rp "+rp(tk)+"\nðŸ”´ Debit  : Rp "+rp(td)+"\nðŸ’° *Sisa   : "+(tk-td<0?'- ':'')+"Rp "+rp(tk-td)+"*\n";
-    if(cfg.limit > 0) p+="ðŸ“Š Limit  : Terpakai "+Math.round((td/cfg.limit)*100)+"% dari Rp "+rp(cfg.limit)+"\n";
+    var p="💳 *MERLIN PAYLATER*\n📅 Laporan: "+tglPanjang(todayStr())+"\n";
+    if(tgl.length) p+="Periode: "+tglPanjang(tgl[0])+" – "+tglPanjang(tgl[tgl.length-1])+"\n";
+    p+="\n*RINGKASAN*\n🟢 Kredit : Rp "+rp(tk)+"\n🔴 Debit  : Rp "+rp(td)+"\n💰 *Sisa   : "+(tk-td<0?'- ':'')+"Rp "+rp(tk-td)+"*\n";
+    if(cfg.limit > 0) p+="📊 Limit  : Terpakai "+Math.round((td/cfg.limit)*100)+"% dari Rp "+rp(cfg.limit)+"\n";
     if(ringkas){
-      p+="\n_("+deb.length+" debit, "+kre.length+" kredit â€” rincian tidak disertakan)_\n";
+      p+="\n_("+deb.length+" debit, "+kre.length+" kredit — rincian tidak disertakan)_\n";
     } else {
-      [['ðŸ”´ DEBIT',deb,td],['ðŸŸ¢ KREDIT',kre,tk]].forEach(function(g){
+      [['🔴 DEBIT',deb,td],['🟢 KREDIT',kre,tk]].forEach(function(g){
         if(!g[1].length) return;
         p+="\n*"+g[0]+" ("+g[1].length+")*\n";
-        g[1].forEach(function(i,n){ p+=(n+1)+'. '+tglPendek(i.tanggal)+' â€¢ '+i.keterangan+' â€” '+rp(i.nominal)+'\n'; });
+        g[1].forEach(function(i,n){ p+=(n+1)+'. '+tglPendek(i.tanggal)+' • '+i.keterangan+' — '+rp(i.nominal)+'\n'; });
         p+='   _Subtotal: Rp '+rp(g[2])+'_\n';
       });
     }
-    return p+"\n_Merlin Paylater's â€” For the next future, be better._";
+    return p+"\n_Merlin Paylater's — For the next future, be better._";
   }
 
   function kirimWA(){
@@ -1279,12 +1389,51 @@
 
   function clearAll(){
     if(!data.length) return toast('Riwayat kosong.',true);
-    confirmBox('Hapus SEMUA riwayat?','Semua '+data.length+' transaksi akan dihapus permanen. Disarankan unduh CSV atau kirim laporan WA dulu.','Hapus Semua',function(){
+    confirmBox('Arsipkan & bersihkan riwayat?','Semua '+data.length+' transaksi akan otomatis disalin ke sheet "Arsip" di Google Sheets, lalu riwayat aktif dikosongkan.','Arsipkan & Bersihkan',function(){
       setLoading(true);
       apiPost({ action:'clear' })
-        .then(function(res){ setLoading(false); applyData(res.data); toast('Semua riwayat dihapus'); })
-        .catch(fail);
+        .then(function(res){
+          setLoading(false); applyData(res.data);
+          toast((res.archived || 0) + ' transaksi diarsipkan ke sheet Arsip');
+        })
+        .catch(function(err){ if(!(err && err.authRequired)) fail(err); });
     });
+  }
+
+  function savePinForm(e){
+    e.preventDefault();
+    var oldP = $('cfg-old-pin').value.trim();
+    var newP = $('cfg-new-pin').value.trim();
+    if(newP && !/^\d{4,6}$/.test(newP)) return toast('PIN harus 4–6 angka.', true);
+    var btn = $('btn-save-pin'); btn.disabled = true;
+    apiPost({ action:'setPin', oldPin:oldP, newPin:newP })
+      .then(function(res){
+        btn.disabled = false;
+        pinEnabled = !!(res && res.pinEnabled);
+        savedPin = pinEnabled ? newP : '';
+        try{ if(savedPin) localStorage.setItem(PIN_KEY, savedPin); else localStorage.removeItem(PIN_KEY); }catch(err){}
+        $('cfg-old-pin').value = ''; $('cfg-new-pin').value = '';
+        renderPinUI(); buzz();
+        toast(pinEnabled ? 'PIN keamanan aktif' : 'PIN keamanan dinonaktifkan');
+      })
+      .catch(function(err){
+        btn.disabled = false;
+        if(err && err.authRequired) return;
+        toast((err && err.message) || 'Gagal mengubah PIN.', true);
+      });
+  }
+
+  function unlockSubmit(e){
+    e.preventDefault();
+    var p = $('gate-pin').value.trim();
+    if(!/^\d{4,6}$/.test(p)){
+      var er = $('pin-err'); er.textContent = 'Masukkan 4–6 angka.'; er.classList.add('show');
+      return;
+    }
+    savedPin = p;
+    try{ localStorage.setItem(PIN_KEY, savedPin); }catch(err){}
+    $('btn-unlock').disabled = true;
+    loadData(false);
   }
 
   function populateConfigInputs(){
@@ -1316,6 +1465,9 @@
       var sc = JSON.parse(localStorage.getItem(CFG_KEY)||'null');
       if(sc){ cfg.limit = Number(sc.limit)||0; cfg.dueDay = Number(sc.dueDay)||0; }
     }catch(e){}
+    try{ savedPin = localStorage.getItem(PIN_KEY) || ''; }catch(e){}
+    applyPrivacy(document.documentElement.getAttribute('data-privacy') === '1', false);
+    renderPinUI();
     populateConfigInputs();
 
     $('tanggal').value = todayStr();
@@ -1334,6 +1486,17 @@
     $('tab-kredit').onclick = function(){ setTipe('KREDIT'); };
     $('form-transaksi').addEventListener('submit', simpan);
     $('form-config').addEventListener('submit', saveConfig);
+    $('form-pin').addEventListener('submit', savePinForm);
+    $('form-unlock').addEventListener('submit', unlockSubmit);
+    $('btn-lock-now').onclick = function(){
+      savedPin = ''; try{ localStorage.removeItem(PIN_KEY); }catch(e){}
+      showPinGate('Aplikasi dikunci.');
+    };
+    $('btn-privacy').onclick = function(){
+      var next = document.documentElement.getAttribute('data-privacy') !== '1';
+      applyPrivacy(next, true);
+      toast(next ? 'Mode Privasi aktif (saldo disembunyikan)' : 'Saldo ditampilkan');
+    };
     $('btn-batal').onclick = resetForm;
     $('btn-refresh').onclick = function(){ loadData(false); };
     $('btn-see-all').onclick = function(){ switchTab('history'); window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'}); };
