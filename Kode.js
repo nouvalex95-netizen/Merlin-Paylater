@@ -298,10 +298,28 @@ function getAppConfig() {
 
 function saveAppConfig(cfg) {
   if (!cfg || typeof cfg !== 'object') throw new Error("Konfigurasi tidak valid.");
+  var existing = getAppConfig();
   var clean = {
-    limit: Math.max(0, Number(cfg.limit) || 0),
-    dueDay: Math.min(31, Math.max(0, Math.round(Number(cfg.dueDay) || 0)))
+    limit: cfg.limit !== undefined ? Math.max(0, Number(cfg.limit) || 0) : (Number(existing.limit) || 0),
+    dueDay: cfg.dueDay !== undefined ? Math.min(31, Math.max(0, Math.round(Number(cfg.dueDay) || 0))) : (Number(existing.dueDay) || 0)
   };
+  if (Array.isArray(cfg.quickKet)) {
+    clean.quickKet = cfg.quickKet
+      .map(function (s) { return String(s || '').trim().slice(0, 60); })
+      .filter(Boolean)
+      .slice(0, 12);
+  } else if (Array.isArray(existing.quickKet)) {
+    clean.quickKet = existing.quickKet;
+  }
+  if (Array.isArray(cfg.quickNom)) {
+    clean.quickNom = cfg.quickNom
+      .map(function (n) { return Math.round(Number(n) || 0); })
+      .filter(function (n) { return n > 0; })
+      .slice(0, 10);
+  } else if (Array.isArray(existing.quickNom)) {
+    clean.quickNom = existing.quickNom;
+  }
   PropertiesService.getScriptProperties().setProperty('MERLIN_CONFIG', JSON.stringify(clean));
+  clean.pinEnabled = hasPin_();
   return clean;
 }

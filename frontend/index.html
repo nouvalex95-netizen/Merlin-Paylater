@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-mode="rupiah" data-accent="blue">
+<html lang="id" data-mode="rupiah">
 <head>
 <meta charset="UTF-8">
 <title>Merlin Paylater's</title>
@@ -15,9 +15,8 @@
 <script>
   try{
     var _t=JSON.parse(localStorage.getItem('merlin_theme_v4')||'{}');
-    if(_t.mode==='aurora') _t.mode='rupiah';
-    if(_t.mode) document.documentElement.setAttribute('data-mode',_t.mode);
-    if(_t.accent) document.documentElement.setAttribute('data-accent',_t.accent);
+    var _ok=['rupiah','robotic','onepiece'];
+    if(_t.mode && _ok.indexOf(_t.mode)>-1) document.documentElement.setAttribute('data-mode',_t.mode);
     if(localStorage.getItem('merlin_privacy_v1')==='1') document.documentElement.setAttribute('data-privacy','1');
   }catch(e){}
 </script>
@@ -39,38 +38,6 @@
     --t-fast:.15s; --t-base:.25s;
     --tap:2.75rem; /* 44px */
     --font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  }
-
-  /* Accent Palettes */
-  html[data-accent="blue"]{--primary:#60a5fa;--secondary:#a78bfa;--accent:#2dd4bf;--acc-1:#2563eb;--acc-2:#7c3aed;--acc-glow:rgba(96,165,250,.38)}
-  html[data-accent="purple"]{--primary:#c084fc;--secondary:#f472b6;--accent:#a78bfa;--acc-1:#7c3aed;--acc-2:#db2777;--acc-glow:rgba(192,132,252,.38)}
-  html[data-accent="teal"]{--primary:#2dd4bf;--secondary:#38bdf8;--accent:#34d399;--acc-1:#0d9488;--acc-2:#0284c7;--acc-glow:rgba(45,212,191,.38)}
-  html[data-accent="green"]{--primary:#4ade80;--secondary:#2dd4bf;--accent:#a3e635;--acc-1:#15803d;--acc-2:#0d9488;--acc-glow:rgba(74,222,128,.38)}
-
-  /* Light Mode (WCAG >= 4.5:1 verified) */
-  html[data-mode="light"]{
-    color-scheme:light;
-    --bg:#eef2ff; --fg:#0f172a; --muted:#334155; --faint:#475569;
-    --glass:rgba(255,255,255,.82); --glass-hi:rgba(255,255,255,.96); --border:rgba(15,23,42,.15);
-    --inp-bg:rgba(255,255,255,.94); --nav-bg:rgba(255,255,255,.9); --modal-bg:rgba(255,255,255,.98);
-    --toast-bg:rgba(15,23,42,.95); --toast-fg:#f8fafc;
-    --debit:#be123c; --kredit:#047857; --warn:#b45309; --danger:#be123c;
-  }
-  html[data-mode="light"][data-accent="blue"]{--primary:#1d4ed8}
-  html[data-mode="light"][data-accent="purple"]{--primary:#6d28d9}
-  html[data-mode="light"][data-accent="teal"]{--primary:#0f766e}
-  html[data-mode="light"][data-accent="green"]{--primary:#15803d}
-
-  /* Neon Cyberpunk Mode */
-  html[data-mode="cyber"]{
-    color-scheme:dark;
-    --bg:#06050e; --fg:#eef2ff; --muted:#b8b4e2; --faint:#8e89be;
-    --glass:rgba(14,11,32,.88); --glass-hi:rgba(24,19,54,.94); --border:rgba(34,211,238,.36);
-    --inp-bg:rgba(5,4,14,.88); --nav-bg:rgba(9,7,22,.92); --modal-bg:rgba(14,11,32,.97);
-    --primary:#22d3ee; --secondary:#e879f9; --accent:#2dffb3;
-    --acc-1:#0891b2; --acc-2:#c026d3; --acc-glow:rgba(34,211,238,.45);
-    --debit:#ff4d8d; --kredit:#2dffb3; --warn:#facc15;
-    --r-sm:.45rem; --r-md:.65rem; --r-lg:.9rem;
   }
 
   /* One Piece 3D — Grand Line Theme */
@@ -936,19 +903,38 @@
   .empty{text-align:center;padding:var(--s5);color:var(--muted);font-size:.92rem;border:1px dashed var(--border);border-radius:var(--r-md)}
   .empty .i{font-size:1.75rem;display:block;margin:0 auto var(--s2);color:var(--faint)}
 
-  /* ===== Theme Swatches & Settings ===== */
-  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
-  .swatch{
-    min-height:var(--tap);border-radius:var(--r-md);border:2px solid var(--border);background:var(--inp-bg);
-    display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:.82rem;font-weight:700;padding:0 .5rem;
-  }
-  .swatch[aria-pressed="true"]{border-color:var(--primary);background:var(--glass-hi)}
-  .dot{width:.9rem;height:.9rem;border-radius:50%;flex-shrink:0}
+  /* ===== Settings Preview & Quick-Chips Editor Modal ===== */
   .wa-preview{
     font-family:'Consolas','Courier New',monospace;font-size:.78rem;white-space:pre-wrap;
     background:var(--inp-bg);border:1px solid var(--border);border-radius:var(--r-md);
     padding:var(--s3);max-height:11rem;overflow-y:auto;margin-bottom:var(--s3);color:var(--muted);
   }
+  #settings-modal{position:fixed;inset:0;background:rgba(3,6,20,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:var(--s4);z-index:76}
+  #settings-modal.show{display:flex}
+  .set-box{
+    width:100%;max-width:25rem;max-height:86vh;overflow-y:auto;border-radius:var(--r-lg);
+    padding:var(--s5);background:var(--modal-bg);border:1.5px solid var(--border);
+    box-shadow:0 20px 48px rgba(0,0,0,.6);
+  }
+  .set-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s4)}
+  .set-head h2{font-size:1.08rem;font-weight:800;display:flex;align-items:center;gap:var(--s2)}
+  .set-sec{margin-bottom:var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--border)}
+  .set-sec:last-of-type{border-bottom:0;padding-bottom:0}
+  .set-sec h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--primary);margin-bottom:var(--s2)}
+  .set-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:var(--s3)}
+  .set-tag{
+    display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .45rem .35rem .75rem;
+    border-radius:var(--r-pill);background:var(--glass);border:1px solid var(--border);
+    font-size:.84rem;font-weight:600;
+  }
+  .set-tag button{
+    width:1.65rem;height:1.65rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(244,63,94,.2);color:var(--debit);font-size:.85rem;
+  }
+  .set-tag button:hover{background:var(--danger);color:#fff}
+  .set-add{display:flex;gap:var(--s2)}
+  .set-add input{flex:1;min-width:0}
+  .set-add .btn{width:auto;min-width:5.2rem;padding:0 var(--s4)}
 
   /* ===== Bottom Navigation & FAB ===== */
   .bnav{
@@ -1067,6 +1053,8 @@
   <symbol id="i-denden" viewBox="0 0 24 24"><path d="M4 17c0-3 2.5-5 5.5-5h6c2.5 0 4.5 1.8 4.5 4.2 0 1.6-1.2 2.8-2.8 2.8H6.5C5 19 4 18.2 4 17z"/><circle cx="14.5" cy="12" r="4.5"/><path d="M14.5 12a2 2 0 1 1 2-2"/><path d="M7 12V7.5M10 12V8"/><circle cx="7" cy="6.5" r="1.2"/><circle cx="10" cy="7" r="1.2"/><path d="M11 7.2c1.8-1.4 5.2-1.4 7 0"/></symbol>
   <symbol id="i-devilfruit" viewBox="0 0 24 24"><path d="M12 6c4.5 0 7.5 3.2 7.5 7.5S16.5 21 12 21s-7.5-3.2-7.5-7.5S7.5 6 12 6z"/><path d="M12 6c0-2 1.2-3.5 3-3.5 1.1 0 2 .8 2 1.8 0 .9-.7 1.5-1.5 1.5"/><path d="M9.5 11.5c0-1.2 1-2 2.2-2 1.4 0 2.3 1 2.3 2.3 0 1.6-1.3 2.7-2.8 2.7-1.1 0-1.9-.6-2.1-1.5"/><path d="M14.5 15.5c.8.3 1.5 1 1.5 1.9 0 1.1-.9 1.9-2 1.9"/></symbol>
   <symbol id="i-robot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 </svg>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1245,8 +1233,8 @@
       <button type="button" class="icon-btn" id="btn-privacy" aria-pressed="false" aria-label="Sembunyikan saldo" title="Mode Privasi (Sembunyikan Saldo)">
         <svg class="i" aria-hidden="true" id="ico-privacy"><use href="#i-eye"/></svg>
       </button>
-      <button type="button" class="icon-btn" id="btn-quick-theme" aria-label="Ganti mode tampilan" title="Ganti mode tampilan">
-        <svg class="i" aria-hidden="true"><use href="#i-palette"/></svg>
+      <button type="button" class="icon-btn" id="btn-settings" aria-label="Pengaturan pilihan cepat" title="Atur Pilihan Cepat Keterangan &amp; Nominal">
+        <svg class="i" aria-hidden="true"><use href="#i-settings"/></svg>
       </button>
       <button type="button" class="icon-btn" id="btn-refresh" aria-label="Muat ulang data" title="Muat ulang data">
         <span id="icon-refresh" style="display:inline-flex"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></span>
@@ -1463,24 +1451,13 @@
     </section>
 
     <section class="card glass" aria-labelledby="theme-title">
-      <h2 id="theme-title" class="sec-title"><span><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg> Tema & Warna Aksen</span></h2>
-      <div class="field">
+      <h2 id="theme-title" class="sec-title"><span><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg> Tema Tampilan 3D</span></h2>
+      <div class="field" style="margin-bottom:0">
         <label id="lbl-mode">Gaya Tampilan</label>
         <div class="seg small" id="theme-modes" role="group" aria-labelledby="lbl-mode" style="margin-bottom:0">
           <button type="button" data-mode="rupiah" aria-pressed="true">Rupiah 3D</button>
           <button type="button" data-mode="robotic" aria-pressed="false">Robot 3D</button>
           <button type="button" data-mode="onepiece" aria-pressed="false">One Piece</button>
-          <button type="button" data-mode="light" aria-pressed="false">Terang</button>
-          <button type="button" data-mode="cyber" aria-pressed="false">Cyber</button>
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:0">
-        <label id="lbl-acc">Warna Aksen</label>
-        <div class="swatches" id="theme-accents" role="group" aria-labelledby="lbl-acc">
-          <button type="button" class="swatch" data-acc="blue" aria-pressed="true"><i class="dot" style="background:#3b82f6"></i>Biru</button>
-          <button type="button" class="swatch" data-acc="purple" aria-pressed="false"><i class="dot" style="background:#a855f7"></i>Ungu</button>
-          <button type="button" class="swatch" data-acc="teal" aria-pressed="false"><i class="dot" style="background:#14b8a6"></i>Tosca</button>
-          <button type="button" class="swatch" data-acc="green" aria-pressed="false"><i class="dot" style="background:#22c55e"></i>Hijau</button>
         </div>
       </div>
     </section>
@@ -1761,6 +1738,41 @@
   </form>
 </div>
 
+<!-- Quick Chips Settings Modal -->
+<div id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="set-title">
+  <div class="set-box glass">
+    <div class="set-head">
+      <h2 id="set-title"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg> Atur Pilihan Cepat</h2>
+      <button type="button" class="icon-btn" id="btn-set-close" aria-label="Tutup pengaturan"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+
+    <div class="set-sec">
+      <h3>Pilihan Cepat Keterangan</h3>
+      <div class="set-tags" id="set-ket-list"></div>
+      <div class="set-add">
+        <label for="set-ket-inp" class="sr">Tambah keterangan cepat</label>
+        <input type="text" id="set-ket-inp" maxlength="60" placeholder="Tambah keterangan baru…">
+        <button type="button" class="btn" id="btn-add-ket">Tambah</button>
+      </div>
+    </div>
+
+    <div class="set-sec">
+      <h3>Pilihan Cepat Nominal (Rupiah)</h3>
+      <div class="set-tags" id="set-nom-list"></div>
+      <div class="set-add">
+        <label for="set-nom-inp" class="sr">Tambah nominal cepat</label>
+        <input type="text" id="set-nom-inp" class="num" inputmode="numeric" placeholder="Contoh: Rp 50.000">
+        <button type="button" class="btn" id="btn-add-nom">Tambah</button>
+      </div>
+    </div>
+
+    <div class="btns" style="margin:0">
+      <button type="button" class="btn ghost" id="btn-set-reset">Reset Default</button>
+      <button type="button" class="btn" id="btn-set-save"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg> Simpan</button>
+    </div>
+  </div>
+</div>
+
 <!-- Confirmation Modal -->
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-text"><div class="box glass">
   <h2 id="m-title"></h2><p id="m-text"></p>
@@ -1818,8 +1830,11 @@
   var THEME_KEY = "merlin_theme_v4";
   var PRIV_KEY = "merlin_privacy_v1";
   var PIN_KEY = "merlin_pin_v1";
-  var KETERANGAN = ['Biaya Bensin (BBM)','Salary','Belanja Bulanan','Makan / Jajan','Tagihan Listrik / Wifi'];
-  var NOMINAL = [97000,147000,217000,297000,307000];
+  var DEFAULT_KETERANGAN = ['Biaya Bensin (BBM)','Salary','Belanja Bulanan','Makan / Jajan','Tagihan Listrik / Wifi'];
+  var DEFAULT_NOMINAL = [97000,147000,217000,297000,307000];
+  var quickKet = DEFAULT_KETERANGAN.slice();
+  var quickNom = DEFAULT_NOMINAL.slice();
+  var draftKet = [], draftNom = [];
   var BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   var BLN_FULL = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 
@@ -1836,7 +1851,7 @@
   var tipe = 'DEBIT', filter = 'ALL', catFilter = 'ALL', activeTab = 'home';
   var data = [], editId = null, busy = false, pinEnabled = false, savedPin = '';
   var cfg = { limit: 0, dueDay: 0 };
-  var theme = { mode: 'rupiah', accent: 'blue' };
+  var theme = { mode: 'rupiah' };
   var $ = function(id){ return document.getElementById(id); };
   function ic(n){ return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; }
 
@@ -1871,27 +1886,78 @@
     onepiece: './hero-3d.webp'
   };
 
-  // ---- Theme Management ----
-  function applyTheme(mode, accent, save){
-    if(mode === 'aurora') mode = 'rupiah';
-    if(mode) theme.mode = mode;
-    if(accent) theme.accent = accent;
+  // ---- Theme Management (Rupiah 3D, Robot 3D, One Piece) ----
+  function applyTheme(mode, save){
+    var allowed = ['rupiah','robotic','onepiece'];
+    if(mode && allowed.indexOf(mode) > -1) theme.mode = mode;
+    else if(allowed.indexOf(theme.mode) === -1) theme.mode = 'rupiah';
     document.documentElement.setAttribute('data-mode', theme.mode);
-    document.documentElement.setAttribute('data-accent', theme.accent);
-    var mcMap = { rupiah:'#11060b', robotic:'#040a18', onepiece:'#071324', light:'#eef2ff', cyber:'#06050e' };
+    var mcMap = { rupiah:'#11060b', robotic:'#040a18', onepiece:'#071324' };
     $('meta-theme').setAttribute('content', mcMap[theme.mode] || '#11060b');
     var isOp = theme.mode === 'onepiece', isRb = theme.mode === 'robotic', isRp = theme.mode === 'rupiah';
-    var bi = $('brand-ico'); if(bi) bi.firstElementChild.setAttribute('href', isOp ? '#i-strawhat' : (isRb ? '#i-robot' : '#i-wallet'));
-    var bs = $('brand-sub'); if(bs) bs.textContent = isRp ? 'Emisi Emas • Kas Rupiah 3D' : (isOp ? 'Grand Line Bounty Tracker' : (isRb ? 'Mecha OS • 3D Robotic Vault' : 'Smart Financial Tracker'));
+    var bi = $('brand-ico'); if(bi) bi.firstElementChild.setAttribute('href', isOp ? '#i-strawhat' : '#i-robot');
+    var bs = $('brand-sub'); if(bs) bs.textContent = isRp ? 'Emisi Emas • Kas Rupiah 3D' : (isOp ? 'Grand Line Bounty Tracker' : 'Mecha OS • 3D Robotic Vault');
     var hi = $('op-hero-img'); if(hi) hi.src = isOp ? LOADER_IMGS.onepiece : (isRb ? LOADER_IMGS.robotic : LOADER_IMGS.rupiah);
     var lt = $('op-load-title'); if(lt) lt.textContent = isOp ? 'Grand Line Vault' : (isRb ? 'MECHA OS // 3D CORE' : 'NUSANTARA // KAS RUPIAH 3D');
     Array.prototype.forEach.call($('theme-modes').children, function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === theme.mode);
     });
-    Array.prototype.forEach.call($('theme-accents').children, function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-acc') === theme.accent);
-    });
     if(save !== false){ try{ localStorage.setItem(THEME_KEY, JSON.stringify(theme)); }catch(e){} }
+  }
+
+  // ---- Quick Chips Rendering & Settings Modal ----
+  function fmtChipNom(n){
+    if(n >= 1e6) return '+' + (n/1e6).toFixed(1).replace('.0','').replace('.',',') + 'jt';
+    if(n >= 1e3) return '+' + (n/1e3).toFixed(1).replace('.0','').replace('.',',') + 'rb';
+    return '+' + n;
+  }
+  function renderQuickChips(){
+    $('chips-ket').innerHTML = quickKet.map(function(k){
+      return '<button type="button" class="chip" data-k="'+esc(k)+'">'+esc(k)+'</button>';
+    }).join('');
+    var nomBox = $('chips-nom');
+    nomBox.style.gridTemplateColumns = 'repeat(' + Math.max(1, Math.min(5, quickNom.length || 1)) + ', 1fr)';
+    nomBox.innerHTML = quickNom.map(function(n){
+      return '<button type="button" class="chip num" data-n="'+n+'" aria-label="Tambah '+rp(n)+' rupiah">'+fmtChipNom(n)+'</button>';
+    }).join('');
+  }
+  function renderSettingsDraft(){
+    $('set-ket-list').innerHTML = draftKet.length
+      ? draftKet.map(function(k, i){
+          return '<span class="set-tag"><span>'+esc(k)+'</span><button type="button" data-dk="'+i+'" aria-label="Hapus '+esc(k)+'">'+ic('x')+'</button></span>';
+        }).join('')
+      : '<p class="hint" style="margin:0">Belum ada pilihan keterangan.</p>';
+    $('set-nom-list').innerHTML = draftNom.length
+      ? draftNom.map(function(n, i){
+          return '<span class="set-tag num"><span>Rp '+rp(n)+'</span><button type="button" data-dn="'+i+'" aria-label="Hapus Rp '+rp(n)+'">'+ic('x')+'</button></span>';
+        }).join('')
+      : '<p class="hint" style="margin:0">Belum ada pilihan nominal.</p>';
+  }
+  function openSettingsModal(){
+    lastFocus = document.activeElement;
+    draftKet = quickKet.slice();
+    draftNom = quickNom.slice();
+    $('set-ket-inp').value = '';
+    $('set-nom-inp').value = '';
+    renderSettingsDraft();
+    $('settings-modal').classList.add('show');
+    $('set-ket-inp').focus();
+  }
+  function closeSettingsModal(){
+    $('settings-modal').classList.remove('show');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function persistQuickChips(){
+    quickKet = draftKet.slice();
+    quickNom = draftNom.slice();
+    cfg.quickKet = quickKet;
+    cfg.quickNom = quickNom;
+    try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){}
+    renderQuickChips();
+    closeSettingsModal();
+    buzz();
+    toast('Pilihan cepat disimpan');
+    apiPost({ action:'saveConfig', config:cfg }).catch(function(){});
   }
 
   // ---- 3D Animated Loader (Rupiah, Robotic & One Piece), 3D Banknote Tilt & Touch Coin FX ----
@@ -2093,6 +2159,7 @@
     $('m-cancel').onclick=closeModal;
   }
   document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && $('settings-modal').classList.contains('show')){ closeSettingsModal(); return; }
     if(!$('modal').classList.contains('show')) return;
     if(e.key==='Escape'){ closeModal(); return; }
     if(e.key==='Tab'){
@@ -2455,10 +2522,12 @@
       hidePinGate();
       pinEnabled = !!(res.pinEnabled || (res.config && res.config.pinEnabled));
       renderPinUI();
-      if(res.config && (res.config.limit !== undefined || res.config.dueDay !== undefined)){
+      if(res.config && (res.config.limit !== undefined || res.config.dueDay !== undefined || res.config.quickKet || res.config.quickNom)){
         cfg.limit = Number(res.config.limit)||0; cfg.dueDay = Number(res.config.dueDay)||0;
+        if(Array.isArray(res.config.quickKet) && res.config.quickKet.length){ quickKet = res.config.quickKet; cfg.quickKet = quickKet; }
+        if(Array.isArray(res.config.quickNom) && res.config.quickNom.length){ quickNom = res.config.quickNom; cfg.quickNom = quickNom; }
         try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){}
-        populateConfigInputs();
+        renderQuickChips(); populateConfigInputs();
       }
       applyData(res.data || []);
     }).catch(function(err){
@@ -2664,7 +2733,7 @@
     e.preventDefault();
     var lim = parseInt(digits($('cfg-limit').value), 10) || 0;
     var due = Math.min(31, Math.max(0, parseInt($('cfg-due').value, 10) || 0));
-    cfg = { limit: lim, dueDay: due };
+    cfg = { limit: lim, dueDay: due, quickKet: quickKet, quickNom: quickNom };
     try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(err){}
     populateConfigInputs();
     applyData(data, false);
@@ -2677,9 +2746,9 @@
     // Load saved theme & config
     try{
       var st = JSON.parse(localStorage.getItem(THEME_KEY)||'null');
-      if(st) applyTheme(st.mode, st.accent, false);
-      else applyTheme('rupiah', 'blue', false);
-    }catch(e){ applyTheme('rupiah','blue',false); }
+      if(st) applyTheme(st.mode, false);
+      else applyTheme('rupiah', false);
+    }catch(e){ applyTheme('rupiah', false); }
     showOpLoader();
     setTimeout(hideOpLoader, 4500);
     bind3DTilt();
@@ -2687,7 +2756,11 @@
     bindSparkScrub();
     try{
       var sc = JSON.parse(localStorage.getItem(CFG_KEY)||'null');
-      if(sc){ cfg.limit = Number(sc.limit)||0; cfg.dueDay = Number(sc.dueDay)||0; }
+      if(sc){
+        cfg.limit = Number(sc.limit)||0; cfg.dueDay = Number(sc.dueDay)||0;
+        if(Array.isArray(sc.quickKet) && sc.quickKet.length) quickKet = sc.quickKet;
+        if(Array.isArray(sc.quickNom) && sc.quickNom.length) quickNom = sc.quickNom;
+      }
     }catch(e){}
     try{ savedPin = localStorage.getItem(PIN_KEY) || ''; }catch(e){}
     applyPrivacy(document.documentElement.getAttribute('data-privacy') === '1', false);
@@ -2695,8 +2768,7 @@
     populateConfigInputs();
 
     $('tanggal').value = todayStr();
-    $('chips-ket').innerHTML = KETERANGAN.map(function(k){ return '<button type="button" class="chip" data-k="'+esc(k)+'">'+esc(k)+'</button>'; }).join('');
-    $('chips-nom').innerHTML = NOMINAL.map(function(n){ return '<button type="button" class="chip num" data-n="'+n+'" aria-label="Tambah '+rp(n)+' rupiah">+'+(n/1000)+'rb</button>'; }).join('');
+    renderQuickChips();
     $('cat-filters').innerHTML = '<button type="button" class="chip" data-cf="ALL" aria-pressed="true">Semua Kategori</button>'
       + CATS.map(function(c){ return '<button type="button" class="chip" data-cf="'+c.id+'" aria-pressed="false">'+ic(c.icon)+' '+esc(c.label)+'</button>'; }).join('');
 
@@ -2705,6 +2777,43 @@
       $('nominal').value='Rp '+rp((parseInt(digits($('nominal').value),10)||0)+parseInt(b.getAttribute('data-n'),10)); setErr('nominal',''); };
     $('nominal').addEventListener('input',function(){ var d=digits(this.value); this.value=d?'Rp '+rp(d):''; });
     $('cfg-limit').addEventListener('input',function(){ var d=digits(this.value); this.value=d?'Rp '+rp(d):''; });
+    $('set-nom-inp').addEventListener('input',function(){ var d=digits(this.value); this.value=d?'Rp '+rp(d):''; });
+
+    // Quick-Chips Settings Modal handlers
+    $('btn-settings').onclick = openSettingsModal;
+    $('btn-set-close').onclick = closeSettingsModal;
+    $('settings-modal').addEventListener('click', function(e){ if(e.target === $('settings-modal')) closeSettingsModal(); });
+    $('set-ket-list').onclick = function(e){
+      var b = e.target.closest('[data-dk]'); if(!b) return;
+      draftKet.splice(+b.getAttribute('data-dk'), 1); renderSettingsDraft();
+    };
+    $('set-nom-list').onclick = function(e){
+      var b = e.target.closest('[data-dn]'); if(!b) return;
+      draftNom.splice(+b.getAttribute('data-dn'), 1); renderSettingsDraft();
+    };
+    function addDraftKet(){
+      var val = $('set-ket-inp').value.trim().slice(0, 60);
+      if(!val) return;
+      if(draftKet.length >= 12) return toast('Maksimal 12 pilihan keterangan.', true);
+      if(draftKet.indexOf(val) === -1) draftKet.push(val);
+      $('set-ket-inp').value = ''; renderSettingsDraft();
+    }
+    function addDraftNom(){
+      var n = parseInt(digits($('set-nom-inp').value), 10);
+      if(!n || n <= 0) return toast('Masukkan nominal valid.', true);
+      if(draftNom.length >= 10) return toast('Maksimal 10 pilihan nominal.', true);
+      if(draftNom.indexOf(n) === -1){ draftNom.push(n); draftNom.sort(function(a,b){ return a - b; }); }
+      $('set-nom-inp').value = ''; renderSettingsDraft();
+    }
+    $('btn-add-ket').onclick = addDraftKet;
+    $('btn-add-nom').onclick = addDraftNom;
+    $('set-ket-inp').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addDraftKet(); } });
+    $('set-nom-inp').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addDraftNom(); } });
+    $('btn-set-reset').onclick = function(){
+      draftKet = DEFAULT_KETERANGAN.slice(); draftNom = DEFAULT_NOMINAL.slice();
+      renderSettingsDraft(); toast('Dikembalikan ke default (klik Simpan)');
+    };
+    $('btn-set-save').onclick = persistQuickChips;
 
     $('tab-debit').onclick = function(){ setTipe('DEBIT'); };
     $('tab-kredit').onclick = function(){ setTipe('KREDIT'); };
@@ -2730,16 +2839,8 @@
       $('cfg-due').focus({preventScroll:true});
     };
 
-    // Quick theme cycle button in header + full selectors in Pengaturan
-    $('btn-quick-theme').onclick = function(){
-      var order = ['rupiah','robotic','onepiece','light','cyber'];
-      var next = order[(order.indexOf(theme.mode) + 1) % order.length];
-      var names = { rupiah:'Tema Rupiah 3D Nusantara', robotic:'Tema Animasi 3D Robotic', onepiece:'Tema One Piece 3D', light:'Mode Terang', cyber:'Tema Neon Cyberpunk' };
-      applyTheme(next, null, true);
-      toast(names[next]);
-    };
-    $('theme-modes').onclick = function(e){ var b=e.target.closest('[data-mode]'); if(b) applyTheme(b.getAttribute('data-mode'), null, true); };
-    $('theme-accents').onclick = function(e){ var b=e.target.closest('[data-acc]'); if(b) applyTheme(null, b.getAttribute('data-acc'), true); };
+    // Theme selector in Pengaturan
+    $('theme-modes').onclick = function(e){ var b=e.target.closest('[data-mode]'); if(b) applyTheme(b.getAttribute('data-mode'), true); };
 
     // Bottom Navigation & FAB
     document.querySelector('.bnav').onclick = function(e){
