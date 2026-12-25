@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-mode="robotic" data-accent="blue">
+<html lang="id" data-mode="rupiah" data-accent="blue">
 <head>
 <meta charset="UTF-8">
 <title>Merlin Paylater's</title>
@@ -11,11 +11,11 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<meta name="theme-color" content="#040a18" id="meta-theme">
+<meta name="theme-color" content="#11060b" id="meta-theme">
 <script>
   try{
-    var _t=JSON.parse(localStorage.getItem('merlin_theme_v3')||'{}');
-    if(_t.mode==='aurora') _t.mode='robotic';
+    var _t=JSON.parse(localStorage.getItem('merlin_theme_v4')||'{}');
+    if(_t.mode==='aurora') _t.mode='rupiah';
     if(_t.mode) document.documentElement.setAttribute('data-mode',_t.mode);
     if(_t.accent) document.documentElement.setAttribute('data-accent',_t.accent);
     if(localStorage.getItem('merlin_privacy_v1')==='1') document.documentElement.setAttribute('data-privacy','1');
@@ -96,6 +96,294 @@
     --acc-1:#0284c7; --acc-2:#4f46e5; --acc-glow:rgba(56,189,248,.45);
     --debit:#fb7185; --kredit:#34d399; --warn:#fbbf24; --danger:#e11d48;
   }
+
+  /* ===== DEFAULT TEMPLATE: Rupiah 3D — Emisi Emas Nusantara ===== */
+  html[data-mode="rupiah"]{
+    color-scheme:dark;
+    --bg:#11060b; --fg:#fff9f2; --muted:#ebd3da; --faint:#b9929e;
+    --glass:rgba(32,10,20,.8); --glass-hi:rgba(48,15,30,.9); --border:rgba(251,191,36,.38);
+    --inp-bg:rgba(16,4,10,.8); --nav-bg:rgba(24,7,15,.9); --modal-bg:rgba(26,8,17,.97);
+    --toast-bg:rgba(24,7,16,.96); --toast-fg:#fff9f2;
+    --primary:#fbbf24; --secondary:#fb7185; --accent:#34d399;
+    --acc-1:#be123c; --acc-2:#d97706; --acc-glow:rgba(251,191,36,.44);
+    --debit:#fb7185; --kredit:#34d399; --warn:#fbbf24; --danger:#e11d48;
+  }
+  html[data-mode="rupiah"] body{
+    padding-bottom:calc(6.6rem + env(safe-area-inset-bottom));
+  }
+
+  /* ===== 3D Rupiah Nusantara Wallpaper (Guilloche + Batik Mandala + Floating 3D Coins) ===== */
+  .rp-bg{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none;
+    background:
+      radial-gradient(44rem 26rem at 15% -5%,rgba(190,18,60,.36),transparent 62%),
+      radial-gradient(38rem 26rem at 95% 18%,rgba(217,119,6,.26),transparent 62%),
+      radial-gradient(40rem 28rem at 50% 105%,rgba(16,185,129,.14),transparent 65%),
+      linear-gradient(180deg,#13050c 0%,#1d0914 48%,#11050b 100%);
+  }
+  html[data-mode="rupiah"] .rp-bg{display:block}
+  html[data-mode="rupiah"] .aurora{display:none}
+  .rp-mandala{
+    position:absolute;top:-5.5rem;right:-5.5rem;width:22rem;height:22rem;opacity:.17;color:#fbbf24;
+    animation:rpMandala3D 46s linear infinite;transform-origin:50% 50%;
+  }
+  @keyframes rpMandala3D{
+    0%{transform:perspective(600px) rotateX(18deg) rotateZ(0deg)}
+    50%{transform:perspective(600px) rotateX(-14deg) rotateZ(180deg)}
+    100%{transform:perspective(600px) rotateX(18deg) rotateZ(360deg)}
+  }
+  .rp-guilloche{
+    position:absolute;left:-10%;width:120%;bottom:2%;height:42vh;opacity:.26;
+    animation:rpWaveDrift 14s ease-in-out infinite alternate;
+  }
+  @keyframes rpWaveDrift{from{transform:translate3d(-3%,0,0) scaleY(1)}to{transform:translate3d(3%,-10px,0) scaleY(1.07)}}
+  .rp-floaters{position:absolute;inset:0;perspective:800px;overflow:hidden}
+  .rp-coin-fl{
+    position:absolute;bottom:-3.5rem;width:2.3rem;height:2.3rem;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#fef3c7,#f59e0b 58%,#92400e);
+    border:2px dashed rgba(254,243,199,.75);
+    box-shadow:0 0 16px rgba(251,191,36,.35),inset 0 -3px 6px rgba(120,53,15,.6);
+    color:#78350f;font-weight:900;font-size:.72rem;display:flex;align-items:center;justify-content:center;
+    opacity:0;animation:rpCoinFloat 13s linear infinite;
+  }
+  .rp-coin-fl.n1{left:8%;animation-delay:0s;animation-duration:12s}
+  .rp-coin-fl.n2{left:27%;width:1.75rem;height:1.75rem;font-size:.58rem;animation-delay:3.2s;animation-duration:15s}
+  .rp-coin-fl.n3{left:68%;width:2rem;height:2rem;font-size:.64rem;animation-delay:1.6s;animation-duration:13.5s}
+  .rp-coin-fl.n4{left:86%;width:1.6rem;height:1.6rem;font-size:.54rem;animation-delay:6.4s;animation-duration:11.5s}
+  .rp-note-fl{
+    position:absolute;bottom:-4rem;width:3.4rem;height:1.85rem;border-radius:.32rem;
+    background:linear-gradient(135deg,rgba(225,29,72,.55),rgba(217,119,6,.5));
+    border:1px solid rgba(253,230,138,.55);box-shadow:0 6px 16px rgba(0,0,0,.35);
+    color:#fef3c7;font-weight:800;font-size:.58rem;letter-spacing:.04em;
+    display:flex;align-items:center;justify-content:center;opacity:0;
+    animation:rpNoteFloat 16s linear infinite;
+  }
+  .rp-note-fl.m1{left:46%;animation-delay:4.5s}
+  .rp-note-fl.m2{left:16%;animation-delay:9.2s;animation-duration:18s}
+  @keyframes rpCoinFloat{
+    0%{transform:translate3d(0,0,0) rotateY(0deg) rotateX(15deg) scale(.7);opacity:0}
+    12%{opacity:.42}
+    85%{opacity:.32}
+    100%{transform:translate3d(24px,-96vh,0) rotateY(720deg) rotateX(-20deg) scale(1.05);opacity:0}
+  }
+  @keyframes rpNoteFloat{
+    0%{transform:translate3d(0,0,0) rotateX(25deg) rotateZ(-12deg);opacity:0}
+    15%{opacity:.34}
+    85%{opacity:.24}
+    100%{transform:translate3d(-30px,-94vh,0) rotateX(385deg) rotateY(180deg) rotateZ(18deg);opacity:0}
+  }
+
+  /* ===== 3D Gold Rupiah Coin App Logo ===== */
+  .rp-logo-coin{display:none;width:100%;height:100%;position:relative;border-radius:50%}
+  html[data-mode="rupiah"] .logo{
+    border-radius:50%;padding:0;position:relative;overflow:hidden;cursor:pointer;
+    background:radial-gradient(circle at 32% 26%,#fef9c3,#f59e0b 55%,#92400e 100%);
+    border:2px solid #fde68a;
+    box-shadow:0 4px 0 #78350f,0 8px 22px rgba(251,191,36,.5),inset 0 2px 4px rgba(255,255,255,.65);
+    transform-style:preserve-3d;
+    animation:rpLogoIdle 4s ease-in-out infinite;
+  }
+  html[data-mode="rupiah"] .logo #brand-ico{display:none}
+  html[data-mode="rupiah"] .logo .rp-logo-coin{display:block}
+  html[data-mode="rupiah"] .logo::after{
+    content:"";position:absolute;inset:-40%;
+    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.78) 50%,transparent 62%);
+    transform:translateX(-120%) rotate(15deg);
+    animation:rpSheen 3.6s ease-in-out infinite;pointer-events:none;
+  }
+  html[data-mode="rupiah"] .logo.flip{animation:rpCoinFlip .7s cubic-bezier(.2,.85,.25,1)}
+  @keyframes rpLogoIdle{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-3px) rotateY(14deg)}}
+  @keyframes rpSheen{0%,55%{transform:translateX(-120%) rotate(15deg)}100%{transform:translateX(120%) rotate(15deg)}}
+  @keyframes rpCoinFlip{0%{transform:rotateY(0) scale(1)}50%{transform:translateY(-8px) rotateY(180deg) scale(1.15)}100%{transform:rotateY(360deg) scale(1)}}
+
+  /* ===== 3D Holographic Rp 100.000 Banknote Balance Card ===== */
+  .rp-ribbon{
+    display:none;align-items:center;justify-content:space-between;gap:var(--s2);
+    margin:-.35rem 0 .75rem;padding:.34rem .7rem;border-radius:var(--r-sm);
+    background:linear-gradient(90deg,rgba(190,18,60,.45),rgba(217,119,6,.32));
+    border:1px solid rgba(253,230,138,.5);font-size:.67rem;font-weight:800;letter-spacing:.13em;color:#fef08a;text-transform:uppercase;
+    position:relative;z-index:2;
+  }
+  html[data-mode="rupiah"] .rp-ribbon{display:flex}
+  .rp-banknote-fx{display:none;position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
+  html[data-mode="rupiah"] .rp-banknote-fx{display:block}
+  html[data-mode="rupiah"] .saldo>*:not(.rp-banknote-fx){position:relative;z-index:2}
+  html[data-mode="rupiah"] .saldo{
+    background:
+      linear-gradient(135deg,rgba(159,18,57,.42) 0%,rgba(34,10,22,.88) 46%,rgba(146,64,14,.36) 100%);
+    border:1.5px solid rgba(253,224,71,.48);
+    box-shadow:
+      0 18px 42px rgba(0,0,0,.58),
+      0 5px 0 rgba(120,53,15,.55),
+      0 0 28px rgba(245,158,11,.18),
+      inset 0 1px 0 rgba(254,249,195,.42);
+  }
+  .rp-thread{
+    position:absolute;top:-10%;bottom:-10%;right:17%;width:13px;
+    background:repeating-linear-gradient(
+      180deg,
+      rgba(253,224,71,.65) 0 14px,
+      rgba(244,63,94,.45) 14px 22px,
+      transparent 22px 30px,
+      rgba(52,211,153,.55) 30px 44px,
+      transparent 44px 52px
+    );
+    background-size:100% 104px;
+    border-left:1px dashed rgba(254,243,199,.45);border-right:1px dashed rgba(254,243,199,.45);
+    opacity:.32;filter:hue-rotate(var(--holo-deg,0deg));
+    animation:rpThreadMove 5s linear infinite;
+  }
+  @keyframes rpThreadMove{to{background-position:0 104px}}
+  .rp-watermark{
+    position:absolute;right:.8rem;top:2.1rem;width:8.2rem;height:8.2rem;opacity:.11;color:#fde68a;
+    transform:translate3d(var(--wm-x,0px),var(--wm-y,0px),0);
+    transition:opacity .25s,transform .15s linear;
+  }
+  html[data-mode="rupiah"] .saldo.tilting .rp-watermark,html[data-mode="rupiah"] .saldo:hover .rp-watermark{opacity:.24}
+  .rp-corner{position:absolute;width:24px;height:24px;border:2px solid rgba(253,224,71,.5);opacity:.65}
+  .rp-corner.tl{top:7px;left:7px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+  .rp-corner.tr{top:7px;right:7px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+  .rp-corner.bl{bottom:7px;left:7px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+  .rp-corner.br{bottom:7px;right:7px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+
+  html[data-mode="rupiah"] #total-saldo{
+    background:linear-gradient(95deg,#fffbeb 0%,#fde047 42%,#f59e0b 75%,#fef08a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 10px rgba(245,158,11,.32));
+  }
+  html[data-mode="rupiah"] #total-saldo.neg{
+    background:linear-gradient(95deg,#fff1f2,#fb7185 55%,#f43f5e);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  html[data-mode="rupiah"] .card{
+    box-shadow:0 14px 32px rgba(0,0,0,.44),0 3px 0 rgba(120,53,15,.35),inset 0 1px 0 rgba(253,230,138,.22);
+  }
+  html[data-mode="rupiah"] .btn:not(.ghost){
+    background:linear-gradient(135deg,#be123c 0%,#e11d48 45%,#d97706 100%);
+    border:1px solid rgba(254,240,138,.45);
+    box-shadow:0 5px 0 #881337,0 10px 24px rgba(225,29,72,.38);
+  }
+  html[data-mode="rupiah"] .btn.wa{
+    background:linear-gradient(135deg,#047857,#0d9488 60%,#ca8a04);
+    box-shadow:0 5px 0 #064e3b,0 10px 22px rgba(16,185,129,.32);
+  }
+  html[data-mode="rupiah"] .btn:not(.ghost):active:not(:disabled){
+    transform:translateY(3px) scale(.99);box-shadow:0 2px 0 #881337;
+  }
+
+  /* ===== 3D Rupiah Loader Styling ===== */
+  html[data-mode="rupiah"] #op-loader{
+    background:radial-gradient(circle at 50% 36%,#4c0519 0%,#1f0812 52%,#0f0409 85%);
+  }
+  html[data-mode="rupiah"] .lp-ring{
+    border:3px solid rgba(251,191,36,.88);
+    box-shadow:0 0 28px rgba(251,191,36,.5),inset 0 0 16px rgba(244,63,94,.35);
+  }
+  html[data-mode="rupiah"] .lp-ring.r2{
+    border-color:rgba(251,113,133,.88);border-style:double;border-width:4px;
+  }
+  html[data-mode="rupiah"] .lp-hero{
+    border:3px solid #fde047;
+    box-shadow:0 0 38px rgba(251,191,36,.65),0 14px 28px rgba(0,0,0,.65);
+    background:#12060c;
+  }
+  html[data-mode="rupiah"] .lp-hero::after{
+    content:"";position:absolute;inset:-30%;
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.72) 50%,transparent 60%);
+    animation:rpSheen 2.2s ease-in-out infinite;pointer-events:none;
+  }
+  html[data-mode="rupiah"] .op-load-title{color:#fef08a;text-shadow:0 0 16px rgba(251,191,36,.65)}
+  html[data-mode="rupiah"] .op-load-sub{color:#fecdd3}
+  html[data-mode="rupiah"] .op-load-bar{border-color:rgba(251,191,36,.55)}
+  html[data-mode="rupiah"] .op-load-bar i{background:linear-gradient(90deg,#be123c,#fbbf24,#10b981)}
+  html[data-mode="rupiah"] .loader-op-waves{display:none}
+
+  /* ===== 3D Floating Capsule Dock & 5 Animated Rupiah 3D Icons ===== */
+  .rp-ico{display:none;width:2.15rem;height:2.15rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:transform .28s cubic-bezier(.2,.9,.25,1),filter .28s}
+  .fab .rp-ico{width:2.55rem;height:2.55rem}
+  html[data-mode="rupiah"] .bnav .std-ico,html[data-mode="rupiah"] .fab .std-ico{display:none}
+  html[data-mode="rupiah"] .bnav .rp-ico,html[data-mode="rupiah"] .fab .rp-ico{display:block}
+  html[data-mode="rupiah"] .bnav{
+    bottom:calc(.65rem + env(safe-area-inset-bottom));
+    width:calc(100% - 1.5rem);max-width:28.5rem;
+    border-radius:1.45rem;
+    border:1.5px solid rgba(253,224,71,.42);
+    background:linear-gradient(180deg,rgba(40,11,24,.92),rgba(20,6,13,.95));
+    box-shadow:0 16px 36px rgba(0,0,0,.68),0 4px 0 rgba(120,53,15,.55),inset 0 1px 0 rgba(254,243,199,.32);
+    padding:.4rem .45rem;
+  }
+  html[data-mode="rupiah"] .bnav button{perspective:500px;position:relative;border-radius:1.05rem}
+  html[data-mode="rupiah"] .bnav button:hover .rp-ico{transform:translateY(-4px) scale(1.12) rotateY(12deg)}
+  html[data-mode="rupiah"] .bnav button:active .rp-ico{transform:scale(.9)}
+  html[data-mode="rupiah"] .bnav button[aria-current="page"]{
+    background:linear-gradient(180deg,rgba(251,191,36,.24),rgba(190,18,60,.22));
+    box-shadow:inset 0 1px 0 rgba(254,240,138,.48),0 4px 14px rgba(190,18,60,.3);
+    color:#fef08a;
+  }
+  html[data-mode="rupiah"] .bnav button[aria-current="page"] .rp-ico{
+    animation:navFloat3D 2.3s ease-in-out infinite;
+    filter:drop-shadow(0 0 10px rgba(251,191,36,.75)) drop-shadow(0 6px 8px rgba(0,0,0,.55));
+  }
+  html[data-mode="rupiah"] .bnav button[aria-current="page"]::after{
+    content:"";position:absolute;bottom:3px;width:1.45rem;height:3px;border-radius:99px;
+    background:linear-gradient(90deg,#f43f5e,#fbbf24,#34d399);box-shadow:0 0 8px #fbbf24;
+  }
+  html[data-mode="rupiah"] .fab{
+    bottom:calc(5.65rem + env(safe-area-inset-bottom));
+    width:3.8rem;height:3.8rem;
+    background:radial-gradient(circle at 32% 25%,#fef9c3,#f59e0b 58%,#92400e 95%);
+    border:2.5px solid #fef08a;
+    animation:rpFabCoin 2.7s ease-in-out infinite;
+  }
+  @keyframes rpFabCoin{
+    0%,100%{transform:translateY(0) rotateY(-10deg);box-shadow:0 6px 0 #78350f,0 12px 28px rgba(245,158,11,.55)}
+    50%{transform:translateY(-6px) rotateY(12deg);box-shadow:0 10px 0 #78350f,0 20px 36px rgba(251,191,36,.7)}
+  }
+  .rp-bar-b1{animation:rpBarRise 2.2s ease-in-out infinite}
+  .rp-bar-b2{animation:rpBarRise 2.2s ease-in-out .35s infinite}
+  .rp-bar-b3{animation:rpBarRise 2.2s ease-in-out .7s infinite}
+  @keyframes rpBarRise{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .rp-vault-wheel{transform-origin:32px 33px;animation:compassSpin 9s linear infinite}
+
+  /* ===== Interactive Touch Ripple & 3D Mini Rp Coin Burst ===== */
+  #touch-fx{position:fixed;inset:0;pointer-events:none;z-index:85;overflow:hidden}
+  .tx-ripple{
+    position:absolute;width:2.4rem;height:2.4rem;margin:-1.2rem 0 0 -1.2rem;border-radius:50%;
+    border:2px solid var(--primary);
+    box-shadow:0 0 14px var(--acc-glow),inset 0 0 8px var(--acc-glow);
+    animation:txRip .58s cubic-bezier(.16,.8,.3,1) forwards;
+  }
+  @keyframes txRip{
+    0%{transform:scale(.25);opacity:.95}
+    100%{transform:scale(2.15);opacity:0}
+  }
+  .tx-coin{
+    position:absolute;width:1.3rem;height:1.3rem;margin:-.65rem 0 0 -.65rem;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fef9c3,#f59e0b 60%,#b45309);
+    border:1.5px solid #fef08a;box-shadow:0 3px 8px rgba(0,0,0,.4);
+    color:#78350f;font-size:.48rem;font-weight:900;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;
+    animation:txCoinPop .68s cubic-bezier(.18,.78,.32,1) forwards;
+  }
+  @keyframes txCoinPop{
+    0%{opacity:1;transform:translate3d(0,0,0) rotateY(0deg) scale(.5)}
+    45%{opacity:1}
+    100%{opacity:0;transform:translate3d(var(--cx),var(--cy),0) rotateY(540deg) scale(1)}
+  }
+
+  /* ===== 3D Interactive Sparkline & 3D Beveled Donut Enhancements ===== */
+  .spark-box{position:relative;touch-action:pan-y;cursor:crosshair}
+  .spark-svg{filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+  .sp-pulse{transform-box:fill-box;transform-origin:center;animation:spPulse 1.8s ease-out infinite}
+  @keyframes spPulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+  .donut-box{perspective:520px}
+  .donut-box svg{
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,.4));
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .donut-box:hover svg{transform:rotate(-90deg) scale(1.04)}
+  #donut-kredit{transition:stroke-dasharray .85s cubic-bezier(.2,.85,.25,1)}
+  .donut-guilloche{transform-origin:60px 60px;animation:compassSpin 26s linear infinite;opacity:.28}
 
   /* ===== 3D Robotic Animated Wallpaper (Perspective Grid + Circuits + Gyro HUD) ===== */
   .rb-bg{
@@ -542,7 +830,8 @@
   .seg button{flex:1;min-height:var(--tap);padding:0 var(--s3);border-radius:var(--r-pill);color:var(--muted);font-weight:700;font-size:.88rem;transition:background var(--t-base),color var(--t-base)}
   .seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--acc-1),var(--acc-2));color:#fff;box-shadow:0 4px 12px var(--acc-glow)}
   .seg button:not([aria-pressed="true"]):hover{background:var(--glass)}
-  .seg.small button{min-height:2.75rem;font-size:.84rem}
+  .seg.small{flex-wrap:wrap}
+  .seg.small button{min-height:2.75rem;font-size:.8rem;padding:0 .55rem;min-width:4.1rem}
 
   .field{margin-bottom:var(--s4)}
   .field label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--muted);margin-bottom:var(--s2);margin-left:var(--s1)}
@@ -781,6 +1070,50 @@
 </svg>
 
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<!-- 3D Rupiah Nusantara Animated Wallpaper (Guilloche + Batik Mandala + 3D Floating Coins) -->
+<div class="rp-bg" aria-hidden="true">
+  <svg class="rp-mandala" viewBox="0 0 240 240" fill="none" stroke="currentColor">
+    <circle cx="120" cy="120" r="108" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <circle cx="120" cy="120" r="86" stroke-width="1.2"/>
+    <circle cx="120" cy="120" r="58" stroke-width="1.6" stroke-dasharray="10 4"/>
+    <!-- Batik Kawung 4-Petal Motifs -->
+    <g stroke-width="1.6" fill="currentColor" fill-opacity=".08">
+      <ellipse cx="120" cy="62" rx="22" ry="42"/>
+      <ellipse cx="120" cy="178" rx="22" ry="42"/>
+      <ellipse cx="62" cy="120" rx="42" ry="22"/>
+      <ellipse cx="178" cy="120" rx="42" ry="22"/>
+      <ellipse cx="120" cy="62" rx="22" ry="42" transform="rotate(45 120 120)"/>
+      <ellipse cx="120" cy="178" rx="22" ry="42" transform="rotate(45 120 120)"/>
+      <ellipse cx="62" cy="120" rx="42" ry="22" transform="rotate(45 120 120)"/>
+      <ellipse cx="178" cy="120" rx="42" ry="22" transform="rotate(45 120 120)"/>
+    </g>
+    <circle cx="120" cy="120" r="24" fill="currentColor" fill-opacity=".16" stroke-width="2"/>
+  </svg>
+  <!-- Banknote Guilloche Engraving Waves -->
+  <svg class="rp-guilloche" viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none">
+    <g stroke="#fbbf24" stroke-width="1.3" opacity=".55">
+      <path d="M0,180 C220,60 420,290 640,165 C860,40 1020,270 1200,150"/>
+      <path d="M0,196 C220,76 420,306 640,181 C860,56 1020,286 1200,166"/>
+      <path d="M0,212 C220,92 420,322 640,197 C860,72 1020,302 1200,182"/>
+      <path d="M0,228 C220,108 420,338 640,213 C860,88 1020,318 1200,198"/>
+    </g>
+    <g stroke="#fb7185" stroke-width="1.2" opacity=".48">
+      <path d="M0,150 C240,280 460,50 680,185 C900,310 1040,85 1200,195"/>
+      <path d="M0,168 C240,298 460,68 680,203 C900,328 1040,103 1200,213"/>
+      <path d="M0,186 C240,316 460,86 680,221 C900,346 1040,121 1200,231"/>
+    </g>
+  </svg>
+  <!-- 3D Floating Gold Rp Coins & Mini 100rb Hologram Notes -->
+  <div class="rp-floaters">
+    <div class="rp-coin-fl n1">Rp</div>
+    <div class="rp-coin-fl n2">Rp</div>
+    <div class="rp-coin-fl n3">Rp</div>
+    <div class="rp-coin-fl n4">Rp</div>
+    <div class="rp-note-fl m1">100rb</div>
+    <div class="rp-note-fl m2">Rp 100K</div>
+  </div>
+</div>
+<div id="touch-fx" aria-hidden="true"></div>
 <!-- 3D Robotic Animated Wallpaper -->
 <div class="rb-bg" aria-hidden="true">
   <svg class="rb-circuits" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" fill="none">
@@ -875,10 +1208,10 @@
   <div class="logpose-stage" aria-hidden="true">
     <div class="lp-ring"></div>
     <div class="lp-ring r2"></div>
-    <div class="lp-hero"><img id="op-hero-img" src="./robot-3d.webp" alt=""></div>
+    <div class="lp-hero"><img id="op-hero-img" src="./rupiah-3d.webp" alt=""></div>
   </div>
-  <p class="op-load-title" id="op-load-title">MECHA OS // 3D CORE</p>
-  <p class="op-load-sub" id="op-load-sub">Inisialisasi Core Mecha 3D…</p>
+  <p class="op-load-title" id="op-load-title">NUSANTARA // KAS RUPIAH 3D</p>
+  <p class="op-load-sub" id="op-load-sub">Memindai Benang Pengaman Rupiah…</p>
   <div class="op-load-bar" aria-hidden="true"><i></i></div>
   <div class="op-waves loader-op-waves" aria-hidden="true" style="height:6.5rem;opacity:.45">
     <svg class="op-wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,64 C150,110 350,10 600,64 C850,118 1050,18 1200,64 L1200,120 L0,120 Z" fill="#38bdf8"/></svg>
@@ -891,8 +1224,22 @@
 <header class="header">
   <div class="topbar">
     <div class="brand">
-      <div class="logo" aria-hidden="true"><svg class="i" id="brand-ico"><use href="#i-robot"/></svg></div>
-      <div><h1>Merlin Paylater</h1><p id="brand-sub">Mecha OS • 3D Robotic Vault</p></div>
+      <div class="logo" id="app-logo" aria-hidden="true" title="Ketuk untuk memutar koin 3D Rupiah">
+        <svg class="i" id="brand-ico"><use href="#i-robot"/></svg>
+        <svg class="rp-logo-coin" viewBox="0 0 64 64">
+          <defs>
+            <radialGradient id="lg-gold" cx="32%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/>
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29" fill="url(#lg-gold)"/>
+          <circle cx="32" cy="32" r="25" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+          <circle cx="32" cy="32" r="20.5" fill="#9f1239" fill-opacity=".26" stroke="#fde047" stroke-width="1.3"/>
+          <text x="32" y="38" text-anchor="middle" fill="#78350f" font-size="19" font-weight="900" font-family="system-ui,sans-serif">Rp</text>
+          <text x="31.2" y="37" text-anchor="middle" fill="#fef9c3" font-size="19" font-weight="900" font-family="system-ui,sans-serif">Rp</text>
+        </svg>
+      </div>
+      <div><h1>Merlin Paylater</h1><p id="brand-sub">Emisi Emas • Kas Rupiah 3D</p></div>
     </div>
     <div class="top-actions">
       <button type="button" class="icon-btn" id="btn-privacy" aria-pressed="false" aria-label="Sembunyikan saldo" title="Mode Privasi (Sembunyikan Saldo)">
@@ -909,6 +1256,21 @@
 
   <div class="saldo-stage">
   <section class="saldo glass" id="saldo-card" aria-label="Ringkasan saldo">
+    <div class="rp-banknote-fx" aria-hidden="true">
+      <div class="rp-thread"></div>
+      <svg class="rp-watermark" viewBox="0 0 160 160" fill="none" stroke="currentColor">
+        <circle cx="80" cy="80" r="68" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="80" cy="80" r="50" stroke-width="1.4"/>
+        <ellipse cx="80" cy="42" rx="14" ry="26" stroke-width="1.4"/>
+        <ellipse cx="80" cy="118" rx="14" ry="26" stroke-width="1.4"/>
+        <ellipse cx="42" cy="80" rx="26" ry="14" stroke-width="1.4"/>
+        <ellipse cx="118" cy="80" rx="26" ry="14" stroke-width="1.4"/>
+        <text x="80" y="88" text-anchor="middle" fill="currentColor" stroke="none" font-size="30" font-weight="900">Rp</text>
+        <text x="80" y="106" text-anchor="middle" fill="currentColor" stroke="none" font-size="11" font-weight="800" letter-spacing="2">100000</text>
+      </svg>
+      <i class="rp-corner tl"></i><i class="rp-corner tr"></i><i class="rp-corner bl"></i><i class="rp-corner br"></i>
+    </div>
+    <div class="rp-ribbon" aria-hidden="true"><span>EMISI NUSANTARA • SERI 3D</span><span class="num">IDN • RP-100000</span></div>
     <div class="op-ribbon" aria-hidden="true"><span>WANTED • MERLIN VAULT</span><span>฿ BERRY LOG</span></div>
     <div class="rb-ribbon" aria-hidden="true"><span>MECHA VAULT // 3D CORE</span><span>SYS ONLINE ●</span></div>
     <div class="saldo-top">
@@ -919,13 +1281,13 @@
       <p id="total-saldo" class="num priv" aria-live="polite">Rp 0</p>
     </div>
 
-    <!-- Mini-sparkline 30 hari -->
-    <div class="spark-box" aria-label="Tren saldo 30 hari terakhir">
+    <!-- Mini-sparkline 30 hari (Interaktif Sentuh / Geser) -->
+    <div class="spark-box" id="spark-box" aria-label="Tren saldo 30 hari terakhir (geser untuk detail harian)">
       <div class="spark-head">
-        <span>Tren Saldo 30 Hari</span>
+        <span id="spark-lbl">Tren Saldo 30 Hari</span>
         <strong class="num priv" id="spark-delta">Stabil</strong>
       </div>
-      <svg class="spark-svg" id="spark-svg" viewBox="0 0 240 42" preserveAspectRatio="none" role="img" aria-label="Grafik garis tren saldo 30 hari"></svg>
+      <svg class="spark-svg" id="spark-svg" viewBox="0 0 240 44" preserveAspectRatio="none" role="img" aria-label="Grafik garis interaktif tren saldo 30 hari"></svg>
     </div>
 
     <!-- Pengingat Jatuh Tempo & Batas Limit Paylater -->
@@ -1014,10 +1376,13 @@
       <h2 id="donut-title" class="sec-title"><span><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg> Proporsi Kredit vs Debit</span></h2>
       <div class="donut-wrap">
         <div class="donut-box">
-          <svg viewBox="0 0 120 120" role="img" aria-label="Grafik donat perbandingan Kredit dan Debit">
-            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(125,125,125,.2)" stroke-width="14"/>
-            <circle id="donut-debit" cx="60" cy="60" r="46" fill="none" stroke="var(--debit)" stroke-width="14" stroke-dasharray="4 3" opacity=".88"/>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Grafik donat 3D perbandingan Kredit dan Debit">
+            <circle cx="62" cy="62" r="46" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="15"/>
+            <circle class="donut-guilloche" cx="60" cy="60" r="34" fill="none" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(125,125,125,.22)" stroke-width="14"/>
+            <circle id="donut-debit" cx="60" cy="60" r="46" fill="none" stroke="var(--debit)" stroke-width="14" stroke-dasharray="4 3" opacity=".9"/>
             <circle id="donut-kredit" cx="60" cy="60" r="46" fill="none" stroke="var(--kredit)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 290"/>
+            <circle cx="60" cy="60" r="52.5" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
           </svg>
           <div class="donut-center">
             <small>Selisih</small>
@@ -1102,7 +1467,8 @@
       <div class="field">
         <label id="lbl-mode">Gaya Tampilan</label>
         <div class="seg small" id="theme-modes" role="group" aria-labelledby="lbl-mode" style="margin-bottom:0">
-          <button type="button" data-mode="robotic" aria-pressed="true">Robot 3D</button>
+          <button type="button" data-mode="rupiah" aria-pressed="true">Rupiah 3D</button>
+          <button type="button" data-mode="robotic" aria-pressed="false">Robot 3D</button>
           <button type="button" data-mode="onepiece" aria-pressed="false">One Piece</button>
           <button type="button" data-mode="light" aria-pressed="false">Terang</button>
           <button type="button" data-mode="cyber" aria-pressed="false">Cyber</button>
@@ -1173,6 +1539,19 @@
     <circle cx="32" cy="32" r="11" fill="url(#rc-core)"/>
     <path d="M32 25 V39 M25 32 H39" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
   </svg>
+  <!-- 3D Reeded Gold Rupiah Coin FAB -->
+  <svg class="rp-ico" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="rpc-f" cx="32%" cy="26%" r="72%"><stop offset="0%" stop-color="#fffbeb"/><stop offset="48%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#92400e"/></radialGradient>
+    </defs>
+    <circle cx="32" cy="32" r="27" fill="url(#rpc-f)" stroke="#fef08a" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="22.5" fill="none" stroke="#78350f" stroke-width="1.6" stroke-dasharray="3 2.4"/>
+    <circle cx="32" cy="32" r="18" fill="#be123c" fill-opacity=".24" stroke="#fde68a" stroke-width="1.2"/>
+    <text x="27" y="38" text-anchor="middle" fill="#78350f" font-size="16" font-weight="900">Rp</text>
+    <text x="26.3" y="37.2" text-anchor="middle" fill="#fffbeb" font-size="16" font-weight="900">Rp</text>
+    <circle cx="45" cy="22" r="7.5" fill="#be123c" stroke="#fef08a" stroke-width="1.5"/>
+    <path d="M45 18.5 V25.5 M41.5 22 H48.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>
 </button>
 
 <!-- Bottom Navigation (4 items with 3D Colorful Animated One Piece Emblems) -->
@@ -1204,6 +1583,19 @@
       </g>
       <rect x="24" y="42" width="16" height="3" rx="1.5" fill="#38bdf8" opacity=".7"/>
     </svg>
+    <!-- 3D Rp 100.000 Red-Gold Banknote Stack (Beranda) -->
+    <svg class="rp-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rpn-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="52%" stop-color="#be123c"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+        <linearGradient id="rpn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+      </defs>
+      <rect x="9" y="15" width="44" height="26" rx="5" transform="rotate(-9 31 28)" fill="#9f1239" stroke="#fda4af" stroke-width="1.2"/>
+      <rect x="10" y="20" width="46" height="28" rx="5" fill="url(#rpn-1)" stroke="#fde68a" stroke-width="1.6"/>
+      <rect x="14" y="24" width="38" height="20" rx="3" fill="none" stroke="#fecdd3" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
+      <rect x="27" y="19" width="11" height="30" rx="2" fill="url(#rpn-g)" stroke="#78350f" stroke-width="1.1"/>
+      <circle cx="32.5" cy="34" r="7.5" fill="url(#rpn-g)" stroke="#fffbeb" stroke-width="1.2"/>
+      <text x="32.5" y="37" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="900">Rp</text>
+    </svg>
     <span>Beranda</span>
   </button>
 
@@ -1234,6 +1626,25 @@
       </g>
       <circle cx="42" cy="24" r="2.6" fill="#34d399"/><circle cx="22" cy="39" r="2.2" fill="#fbbf24"/>
       <circle cx="32" cy="32" r="3" fill="#fff"/>
+    </svg>
+    <!-- 3D Rising Nusantara Gold Bullion Bars (Analitik) -->
+    <svg class="rp-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rpb-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="52" rx="23" ry="5" fill="#78350f" opacity=".45"/>
+      <g class="rp-bar-b1">
+        <rect x="10" y="33" width="12" height="17" rx="3" fill="url(#rpb-g)" stroke="#fef08a" stroke-width="1.3"/>
+      </g>
+      <g class="rp-bar-b2">
+        <rect x="26" y="23" width="12" height="27" rx="3" fill="url(#rpb-g)" stroke="#fef08a" stroke-width="1.3"/>
+      </g>
+      <g class="rp-bar-b3">
+        <rect x="42" y="13" width="12" height="37" rx="3" fill="url(#rpb-g)" stroke="#fffbeb" stroke-width="1.5"/>
+        <text x="48" y="35" text-anchor="middle" fill="#78350f" font-size="7.5" font-weight="900">Rp</text>
+      </g>
+      <path d="M14 25 L29 16 L46 9" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="46" cy="9" r="3" fill="#6ee7b7"/>
     </svg>
     <span>Analitik</span>
   </button>
@@ -1268,6 +1679,19 @@
       <rect x="23" y="23" width="18" height="18" rx="3" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
       <circle cx="32" cy="32" r="4" fill="#38bdf8" class="rb-sig-pulse"/>
     </svg>
+    <!-- 3D Royal Crimson & Gold Kas Nusantara Ledger (Riwayat) -->
+    <svg class="rp-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rpl-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+      </defs>
+      <rect x="14" y="9" width="38" height="46" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="1.4"/>
+      <rect x="11" y="9" width="37" height="46" rx="5" fill="url(#rpl-c)" stroke="#fde68a" stroke-width="1.6"/>
+      <rect x="11" y="9" width="7" height="46" rx="3" fill="#fbbf24" opacity=".88"/>
+      <circle cx="32" cy="28" r="10" fill="url(#rpb-g)" stroke="#fffbeb" stroke-width="1.3"/>
+      <text x="32" y="31.5" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="900">Rp</text>
+      <line x1="23" y1="44" x2="41" y2="44" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M41 9 V20 L44.5 17.5 L48 20 V9 Z" fill="#10b981"/>
+    </svg>
     <span>Riwayat</span>
   </button>
 
@@ -1300,6 +1724,24 @@
       <g fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" class="rb-sig-pulse">
         <path d="M48 16 A8 8 0 0 1 51 24"/>
         <path d="M52 12 A14 14 0 0 1 56 26"/>
+      </g>
+    </svg>
+    <!-- 3D Golden Nusantara Vault & Spinning Lock Wheel (Laporan) -->
+    <svg class="rp-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="rpv-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#be123c"/><stop offset="55%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/></linearGradient>
+      </defs>
+      <rect x="15" y="50" width="8" height="5" rx="2" fill="#fbbf24"/>
+      <rect x="41" y="50" width="8" height="5" rx="2" fill="#fbbf24"/>
+      <rect x="10" y="11" width="44" height="41" rx="8" fill="url(#rpv-b)" stroke="#fde047" stroke-width="2"/>
+      <rect x="15" y="16" width="34" height="31" rx="5" fill="none" stroke="#fbbf24" stroke-width="1.3" opacity=".75"/>
+      <rect x="46" y="23" width="4" height="7" rx="1.5" fill="#fef08a"/>
+      <rect x="46" y="34" width="4" height="7" rx="1.5" fill="#fef08a"/>
+      <g class="rp-vault-wheel">
+        <circle cx="32" cy="33" r="11" fill="url(#rpb-g)" stroke="#fffbeb" stroke-width="1.5"/>
+        <line x1="32" y1="22" x2="32" y2="44" stroke="#78350f" stroke-width="2.2"/>
+        <line x1="21" y1="33" x2="43" y2="33" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="32" cy="33" r="4.2" fill="#be123c" stroke="#fef08a" stroke-width="1.3"/>
       </g>
     </svg>
     <span>Laporan</span>
@@ -1373,7 +1815,7 @@
   var NOMOR_WA = "6287824196748";
   var CACHE_KEY = "merlin_tx_v1";
   var CFG_KEY = "merlin_cfg_v1";
-  var THEME_KEY = "merlin_theme_v3";
+  var THEME_KEY = "merlin_theme_v4";
   var PRIV_KEY = "merlin_privacy_v1";
   var PIN_KEY = "merlin_pin_v1";
   var KETERANGAN = ['Biaya Bensin (BBM)','Salary','Belanja Bulanan','Makan / Jajan','Tagihan Listrik / Wifi'];
@@ -1394,7 +1836,7 @@
   var tipe = 'DEBIT', filter = 'ALL', catFilter = 'ALL', activeTab = 'home';
   var data = [], editId = null, busy = false, pinEnabled = false, savedPin = '';
   var cfg = { limit: 0, dueDay: 0 };
-  var theme = { mode: 'robotic', accent: 'blue' };
+  var theme = { mode: 'rupiah', accent: 'blue' };
   var $ = function(id){ return document.getElementById(id); };
   function ic(n){ return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'; }
 
@@ -1424,24 +1866,25 @@
   }
 
   var LOADER_IMGS = {
+    rupiah: './rupiah-3d.webp',
     robotic: './robot-3d.webp',
     onepiece: './hero-3d.webp'
   };
 
   // ---- Theme Management ----
   function applyTheme(mode, accent, save){
-    if(mode === 'aurora') mode = 'robotic';
+    if(mode === 'aurora') mode = 'rupiah';
     if(mode) theme.mode = mode;
     if(accent) theme.accent = accent;
     document.documentElement.setAttribute('data-mode', theme.mode);
     document.documentElement.setAttribute('data-accent', theme.accent);
-    var mc = theme.mode === 'light' ? '#eef2ff' : (theme.mode === 'cyber' ? '#06050e' : (theme.mode === 'onepiece' ? '#071324' : '#040a18'));
-    $('meta-theme').setAttribute('content', mc);
-    var isOp = theme.mode === 'onepiece', isRb = theme.mode === 'robotic';
+    var mcMap = { rupiah:'#11060b', robotic:'#040a18', onepiece:'#071324', light:'#eef2ff', cyber:'#06050e' };
+    $('meta-theme').setAttribute('content', mcMap[theme.mode] || '#11060b');
+    var isOp = theme.mode === 'onepiece', isRb = theme.mode === 'robotic', isRp = theme.mode === 'rupiah';
     var bi = $('brand-ico'); if(bi) bi.firstElementChild.setAttribute('href', isOp ? '#i-strawhat' : (isRb ? '#i-robot' : '#i-wallet'));
-    var bs = $('brand-sub'); if(bs) bs.textContent = isOp ? 'Grand Line Bounty Tracker' : (isRb ? 'Mecha OS • 3D Robotic Vault' : 'Smart Financial Tracker');
-    var hi = $('op-hero-img'); if(hi) hi.src = isOp ? LOADER_IMGS.onepiece : LOADER_IMGS.robotic;
-    var lt = $('op-load-title'); if(lt) lt.textContent = isOp ? 'Grand Line Vault' : 'MECHA OS // 3D CORE';
+    var bs = $('brand-sub'); if(bs) bs.textContent = isRp ? 'Emisi Emas • Kas Rupiah 3D' : (isOp ? 'Grand Line Bounty Tracker' : (isRb ? 'Mecha OS • 3D Robotic Vault' : 'Smart Financial Tracker'));
+    var hi = $('op-hero-img'); if(hi) hi.src = isOp ? LOADER_IMGS.onepiece : (isRb ? LOADER_IMGS.robotic : LOADER_IMGS.rupiah);
+    var lt = $('op-load-title'); if(lt) lt.textContent = isOp ? 'Grand Line Vault' : (isRb ? 'MECHA OS // 3D CORE' : 'NUSANTARA // KAS RUPIAH 3D');
     Array.prototype.forEach.call($('theme-modes').children, function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === theme.mode);
     });
@@ -1451,7 +1894,8 @@
     if(save !== false){ try{ localStorage.setItem(THEME_KEY, JSON.stringify(theme)); }catch(e){} }
   }
 
-  // ---- 3D Animated Loader (Robotic & One Piece) & 3D Card Tilt ----
+  // ---- 3D Animated Loader (Rupiah, Robotic & One Piece), 3D Banknote Tilt & Touch Coin FX ----
+  var rpLoadMsgs = ['Memindai Benang Pengaman Rupiah…', 'Memverifikasi Brankas Emas Nusantara…', 'Menyiapkan Lembaran Kas 3D…'];
   var opLoadMsgs = ['Mengkalibrasi Log Pose…', 'Berlayar menuju Grand Line…', 'Menghitung Bounty Berry…'];
   var rbLoadMsgs = ['Inisialisasi Core Mecha 3D…', 'Kalibrasi Sensor Neural…', 'Sinkronisasi Data Vault…'];
   var opLoadTimer = null, opLoadStart = Date.now();
@@ -1459,7 +1903,7 @@
     var el = $('op-loader'); if(!el) return;
     opLoadStart = Date.now();
     el.classList.remove('done');
-    var msgs = theme.mode === 'onepiece' ? opLoadMsgs : rbLoadMsgs;
+    var msgs = theme.mode === 'onepiece' ? opLoadMsgs : (theme.mode === 'robotic' ? rbLoadMsgs : rpLoadMsgs);
     var step = 0;
     $('op-load-sub').textContent = msgs[0];
     clearInterval(opLoadTimer);
@@ -1478,26 +1922,93 @@
   }
   function bind3DTilt(){
     var card = $('saldo-card'); if(!card) return;
-    function tilt(clientX, clientY){
+    function applyCardAngles(px, py){
       if(reduced()) return;
-      var r = card.getBoundingClientRect();
-      var px = (clientX - r.left) / r.width;
-      var py = (clientY - r.top) / r.height;
-      var rx = (0.5 - py) * 11;
-      var ry = (px - 0.5) * 13;
+      px = Math.max(0, Math.min(1, px));
+      py = Math.max(0, Math.min(1, py));
+      var rx = (0.5 - py) * 12;
+      var ry = (px - 0.5) * 14;
       card.classList.add('tilting');
       card.style.setProperty('--mx', Math.round(px * 100) + '%');
       card.style.setProperty('--my', Math.round(py * 100) + '%');
-      card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(6px)';
+      card.style.setProperty('--holo-deg', Math.round((px - 0.5) * 140) + 'deg');
+      card.style.setProperty('--wm-x', ((0.5 - px) * 14).toFixed(1) + 'px');
+      card.style.setProperty('--wm-y', ((0.5 - py) * 10).toFixed(1) + 'px');
+      card.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(7px)';
+    }
+    function tilt(clientX, clientY){
+      var r = card.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      applyCardAngles((clientX - r.left) / r.width, (clientY - r.top) / r.height);
     }
     function reset(){
       card.classList.remove('tilting');
       card.style.transform = '';
+      card.style.setProperty('--wm-x', '0px');
+      card.style.setProperty('--wm-y', '0px');
     }
     card.addEventListener('pointermove', function(e){ if(e.pointerType !== 'touch') tilt(e.clientX, e.clientY); });
     card.addEventListener('pointerleave', reset);
     card.addEventListener('touchmove', function(e){ if(e.touches.length === 1) tilt(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
     card.addEventListener('touchend', reset, {passive:true});
+
+    // Subtle gyroscope 3D banknote hologram response on mobile
+    if(window.DeviceOrientationEvent){
+      window.addEventListener('deviceorientation', function(e){
+        if(reduced() || e.gamma === null || e.beta === null) return;
+        if(card.matches(':hover')) return;
+        var px = 0.5 + Math.max(-25, Math.min(25, e.gamma)) / 60;
+        var py = 0.5 + Math.max(-25, Math.min(25, e.beta - 45)) / 60;
+        card.style.setProperty('--holo-deg', Math.round((px - 0.5) * 160) + 'deg');
+        card.style.setProperty('--mx', Math.round(px * 100) + '%');
+        card.style.setProperty('--my', Math.round(py * 100) + '%');
+      }, {passive:true});
+    }
+
+    // Interactive 3D Coin Flip on App Logo tap
+    var lg = $('app-logo');
+    if(lg){
+      lg.addEventListener('click', function(e){
+        if(reduced()) return;
+        lg.classList.remove('flip'); void lg.offsetWidth; lg.classList.add('flip');
+        buzz();
+        var rect = lg.getBoundingClientRect();
+        spawnTouchCoins(rect.left + rect.width/2, rect.top + rect.height/2, 4);
+      });
+    }
+  }
+
+  function spawnTouchCoins(x, y, count){
+    var layer = $('touch-fx'); if(!layer || reduced() || layer.childElementCount > 24) return;
+    for(var i=0; i<count; i++){
+      var c = document.createElement('span');
+      c.className = 'tx-coin';
+      c.textContent = 'Rp';
+      c.style.left = x + 'px';
+      c.style.top = y + 'px';
+      var ang = -Math.PI * (0.2 + Math.random() * 0.6);
+      var dist = 34 + Math.random() * 44;
+      c.style.setProperty('--cx', Math.round(Math.cos(ang) * dist * (i % 2 === 0 ? 1 : -1)) + 'px');
+      c.style.setProperty('--cy', Math.round(Math.sin(ang) * dist - 14) + 'px');
+      layer.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 700); })(c);
+    }
+  }
+
+  function bindTouchFX(){
+    var layer = $('touch-fx'); if(!layer) return;
+    document.addEventListener('pointerdown', function(e){
+      if(reduced() || layer.childElementCount > 24) return;
+      var rip = document.createElement('i');
+      rip.className = 'tx-ripple';
+      rip.style.left = e.clientX + 'px';
+      rip.style.top = e.clientY + 'px';
+      layer.appendChild(rip);
+      setTimeout(function(){ rip.remove(); }, 600);
+      if(theme.mode === 'rupiah' && e.target.closest('button, .chip')){
+        spawnTouchCoins(e.clientX, e.clientY, 2);
+      }
+    }, {passive:true});
   }
 
   // ---- Privacy Mode & PIN Gate ----
@@ -1541,9 +2052,11 @@
     var pop = $('saved-pop');
     pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go');
     var box = $('burst'); box.innerHTML = '';
-    var cols = theme.mode === 'onepiece'
-      ? ['#fbbf24','#dc2626','#38bdf8','#f59e0b','#fde68a','#ef4444']
-      : ['#60a5fa','#34d399','#a78bfa','#fbbf24','#2dd4bf','#fb7185'];
+    var cols = theme.mode === 'rupiah'
+      ? ['#fbbf24','#e11d48','#fde047','#10b981','#f59e0b','#fb7185']
+      : (theme.mode === 'onepiece'
+        ? ['#fbbf24','#dc2626','#38bdf8','#f59e0b','#fde68a','#ef4444']
+        : ['#60a5fa','#34d399','#a78bfa','#fbbf24','#2dd4bf','#fb7185']);
     for(var i=0;i<18;i++){
       var p = document.createElement('i');
       p.className = 'confetti';
@@ -1682,9 +2195,10 @@
     }
   }
 
-  // ---- Sparkline 30 Hari ----
+  // ---- Sparkline 30 Hari (3D Glow + Interactive Scrubbing) ----
+  var sparkState = { pts:[], dates:[], xy:[], defText:'', defClass:'num priv' };
   function renderSparkline(){
-    var svg = $('spark-svg'), deltaEl = $('spark-delta');
+    var svg = $('spark-svg'), deltaEl = $('spark-delta'), lblEl = $('spark-lbl');
     var now = new Date(); now.setHours(0,0,0,0);
     var start = new Date(now.getTime() - 29 * 86400000);
     var startYMD = dateToYMD(start);
@@ -1694,29 +2208,73 @@
       if(!i.tanggal || i.tanggal < startYMD) base += v;
       else byDay[i.tanggal] = (byDay[i.tanggal] || 0) + v;
     });
-    var pts = [], cur = base;
+    var pts = [], dates = [], cur = base;
     for(var d=0; d<30; d++){
       var dt = new Date(start.getTime() + d * 86400000);
-      cur += (byDay[dateToYMD(dt)] || 0);
+      var ymd = dateToYMD(dt);
+      cur += (byDay[ymd] || 0);
       pts.push(cur);
+      dates.push(tglPanjang(ymd));
     }
     var diff30 = pts[29] - base;
-    deltaEl.textContent = (diff30 > 0 ? '+ ' : (diff30 < 0 ? '- ' : '')) + rpSingkat(Math.abs(diff30));
-    deltaEl.className = 'num ' + (diff30 > 0 ? 'kredit' : (diff30 < 0 ? 'debit' : ''));
+    var dTxt = (diff30 > 0 ? '+ ' : (diff30 < 0 ? '- ' : '')) + rpSingkat(Math.abs(diff30));
+    var dCls = 'num priv ' + (diff30 > 0 ? 'kredit' : (diff30 < 0 ? 'debit' : ''));
+    deltaEl.textContent = dTxt;
+    deltaEl.className = dCls;
+    if(lblEl) lblEl.textContent = 'Tren Saldo 30 Hari';
 
     var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts);
     var span = (mx - mn) || 1;
+    var xy = [];
     var coords = pts.map(function(v, idx){
-      var x = (idx / 29) * 234 + 3;
-      var y = 36 - ((v - mn) / span) * 30;
+      var x = (idx / 29) * 232 + 4;
+      var y = 37 - ((v - mn) / span) * 30;
+      xy.push([x, y]);
       return x.toFixed(1) + ',' + y.toFixed(1);
     });
-    var last = coords[29].split(',');
+    sparkState = { pts:pts, dates:dates, xy:xy, defText:dTxt, defClass:dCls };
+    var last = xy[29];
     svg.innerHTML =
-      '<defs><linearGradient id="sp-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--primary)" stop-opacity=".35"/><stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/></linearGradient></defs>'
-      + '<polygon points="3,40 ' + coords.join(' ') + ' 237,40" fill="url(#sp-g)"/>'
-      + '<polyline points="' + coords.join(' ') + '" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-      + '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.4" fill="var(--accent)"/>';
+      '<defs>'
+      + '<linearGradient id="sp-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--primary)" stop-opacity=".42"/><stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/></linearGradient>'
+      + '<filter id="sp-glow" x="-15%" y="-30%" width="130%" height="160%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+      + '</defs>'
+      + '<polygon points="4,42 ' + coords.join(' ') + ' 236,42" fill="url(#sp-g)"/>'
+      + '<polyline points="' + coords.join(' ') + '" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#sp-glow)"/>'
+      + '<circle class="sp-pulse" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.5" fill="var(--primary)"/>'
+      + '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.4" fill="var(--accent)" stroke="#fff" stroke-width="1"/>'
+      + '<line id="sp-cur-line" x1="0" y1="2" x2="0" y2="42" stroke="var(--fg)" stroke-width="1" stroke-dasharray="2 2" opacity="0"/>'
+      + '<circle id="sp-cur-dot" cx="0" cy="0" r="4.2" fill="var(--primary)" stroke="#fff" stroke-width="1.4" opacity="0"/>';
+  }
+
+  function bindSparkScrub(){
+    var box = $('spark-box'); if(!box) return;
+    function scrub(clientX){
+      if(!sparkState.pts.length) return;
+      var r = $('spark-svg').getBoundingClientRect();
+      if(!r.width) return;
+      var ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+      var idx = Math.round(ratio * (sparkState.pts.length - 1));
+      var pt = sparkState.xy[idx], val = sparkState.pts[idx];
+      var ln = $('sp-cur-line'), dt = $('sp-cur-dot'), lbl = $('spark-lbl'), dl = $('spark-delta');
+      if(ln){ ln.setAttribute('x1', pt[0].toFixed(1)); ln.setAttribute('x2', pt[0].toFixed(1)); ln.setAttribute('opacity', '.65'); }
+      if(dt){ dt.setAttribute('cx', pt[0].toFixed(1)); dt.setAttribute('cy', pt[1].toFixed(1)); dt.setAttribute('opacity', '1'); }
+      if(lbl) lbl.textContent = sparkState.dates[idx];
+      if(dl){ dl.textContent = (val < 0 ? '- Rp ' : 'Rp ') + rp(val); dl.className = 'num priv ' + (val < 0 ? 'debit' : 'kredit'); }
+    }
+    function endScrub(){
+      var ln = $('sp-cur-line'), dt = $('sp-cur-dot'), lbl = $('spark-lbl'), dl = $('spark-delta');
+      if(ln) ln.setAttribute('opacity', '0');
+      if(dt) dt.setAttribute('opacity', '0');
+      if(lbl) lbl.textContent = 'Tren Saldo 30 Hari';
+      if(dl){ dl.textContent = sparkState.defText; dl.className = sparkState.defClass; }
+    }
+    box.addEventListener('pointermove', function(e){ if(e.pointerType !== 'touch') scrub(e.clientX); });
+    box.addEventListener('pointerleave', endScrub);
+    box.addEventListener('touchstart', function(e){ if(e.touches.length === 1){ e.stopPropagation(); scrub(e.touches[0].clientX); } }, {passive:true});
+    box.addEventListener('touchmove', function(e){ if(e.touches.length === 1){ e.stopPropagation(); scrub(e.touches[0].clientX); } }, {passive:true});
+    box.addEventListener('touchend', endScrub, {passive:true});
+    box.addEventListener('touchcancel', endScrub, {passive:true});
   }
 
   // ---- Analytics (Donut, 6-Month Bars, Categories) ----
@@ -2120,11 +2678,13 @@
     try{
       var st = JSON.parse(localStorage.getItem(THEME_KEY)||'null');
       if(st) applyTheme(st.mode, st.accent, false);
-      else applyTheme('robotic', 'blue', false);
-    }catch(e){ applyTheme('robotic','blue',false); }
+      else applyTheme('rupiah', 'blue', false);
+    }catch(e){ applyTheme('rupiah','blue',false); }
     showOpLoader();
     setTimeout(hideOpLoader, 4500);
     bind3DTilt();
+    bindTouchFX();
+    bindSparkScrub();
     try{
       var sc = JSON.parse(localStorage.getItem(CFG_KEY)||'null');
       if(sc){ cfg.limit = Number(sc.limit)||0; cfg.dueDay = Number(sc.dueDay)||0; }
@@ -2172,9 +2732,9 @@
 
     // Quick theme cycle button in header + full selectors in Pengaturan
     $('btn-quick-theme').onclick = function(){
-      var order = ['robotic','onepiece','light','cyber'];
+      var order = ['rupiah','robotic','onepiece','light','cyber'];
       var next = order[(order.indexOf(theme.mode) + 1) % order.length];
-      var names = { robotic:'Tema Animasi 3D Robotic', onepiece:'Tema One Piece 3D', light:'Mode Terang', cyber:'Tema Neon Cyberpunk' };
+      var names = { rupiah:'Tema Rupiah 3D Nusantara', robotic:'Tema Animasi 3D Robotic', onepiece:'Tema One Piece 3D', light:'Mode Terang', cyber:'Tema Neon Cyberpunk' };
       applyTheme(next, null, true);
       toast(names[next]);
     };

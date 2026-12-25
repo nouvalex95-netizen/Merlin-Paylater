@@ -1,13 +1,13 @@
 {
-  "name": "Merlin Paylater",
-  "short_name": "Merlin",
-  "description": "Smart Financial & Paylater Tracker",
+  "name": "Merlin Paylater — Kas Rupiah 3D",
+  "short_name": "Merlin Rp",
+  "description": "Smart Financial & Paylater Tracker — Emisi Emas Nusantara 3D",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#070b1f",
-  "theme_color": "#070b1f",
+  "background_color": "#11060b",
+  "theme_color": "#11060b",
   "icons": [
     {
       "src": "./icon.svg",
